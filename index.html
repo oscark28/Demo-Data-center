@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS DataCloud · VALE Sistema Operativo</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Paleta morada — única */
+  --p950:#1A0533;--p900:#2E0D5E;--p800:#3B0764;--p700:#4C1D95;
+  --p600:#5B21B6;--p500:#7C3AED;--p400:#8B5CF6;--p300:#A78BFA;
+  --p200:#C4B5FD;--p150:#D8C8FE;--p100:#DDD6FE;--p75:#E9E4FF;
+  --p50:#EDE9FE;--p25:#F5F3FF;--p10:#FAF8FF;
+  /* Fondos claros */
+  --bg:#F7F5FF;--bg2:#FFFFFF;--bg3:#F0ECFF;
+  /* Texto — ALTO CONTRASTE */
+  --txt1:#1A0533;--txt2:#2E1065;--txt3:#4C1D95;--txt4:#6B5B8A;--txt5:#9480B0;
+  /* Semáforo */
+  --g-dark:#065F46;--g-bg:#D1FAE5;--g-border:#6EE7B7;
+  --a-dark:#92400E;--a-bg:#FEF3C7;--a-border:#FCD34D;
+  --r-dark:#7F1D1D;--r-bg:#FEE2E2;--r-border:#FCA5A5;
+  /* Misc */
+  --sh:0 1px 3px rgba(91,33,182,.07),0 4px 16px rgba(91,33,182,.06);
+  --sh2:0 8px 32px rgba(91,33,182,.13);
+  --rad:10px;--rad2:16px;--rad3:22px;
+  --sidebar:260px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt1);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;line-height:1.55;display:flex;min-height:100vh;overflow-x:hidden}
+::selection{background:var(--p300);color:white}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--p25)}::-webkit-scrollbar-thumb{background:var(--p300);border-radius:2px}
+
+/* ════ SIDEBAR ════════════════════════════════════════ */
+.sidebar{
+  width:var(--sidebar);min-width:var(--sidebar);
+  background:var(--p900);
+  display:flex;flex-direction:column;overflow:hidden;
+  position:fixed;top:0;left:0;bottom:0;z-index:200;
+  box-shadow:4px 0 24px rgba(46,13,94,.25);
+  overflow:hidden;
+}
+.sb-logo{
+  padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.1);
+}
+.sb-logo-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.sb-logo-icon{
+  width:36px;height:36px;border-radius:9px;
+  background:linear-gradient(135deg,var(--p400),var(--p200));
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;color:white;flex-shrink:0;
+}
+.sb-logo-name{font-size:16px;font-weight:800;color:white;letter-spacing:-.3px}
+.sb-logo-sub{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:.3px;margin-top:2px}
+.sb-status{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.07);border-radius:6px;
+  padding:6px 10px;margin-top:10px;
+  font-size:11px;font-weight:600;color:rgba(255,255,255,.7);
+}
+.sb-status-dot{width:6px;height:6px;background:#4ADE80;border-radius:50%;animation:pulse 1.6s infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.sb-section-label{
+  font-size:9.5px;font-weight:700;color:rgba(255,255,255,.35);
+  letter-spacing:1.2px;text-transform:uppercase;
+  padding:18px 20px 6px;
+}
+.sb-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 16px;margin:1px 8px;
+  border-radius:var(--rad);cursor:pointer;
+  color:rgba(255,255,255,.65);font-size:13px;font-weight:500;
+  transition:all .2s;border:1px solid transparent;
+  text-decoration:none;
+}
+.sb-item:hover{background:rgba(255,255,255,.08);color:white}
+.sb-item.active{
+  background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(124,58,237,.2));
+  color:white;font-weight:700;
+  border-color:rgba(167,139,250,.3);
+}
+.sb-item-icon{width:22px;text-align:center;font-size:15px;flex-shrink:0}
+.sb-item-label{flex:1}
+.sb-item-badge{
+  font-size:9px;font-weight:800;padding:2px 7px;border-radius:8px;
+  background:rgba(255,255,255,.15);color:white;
+}
+.sb-item.active .sb-item-badge{background:var(--p400);color:white}
+.sb-item-badge.red{background:#DC2626;color:white}
+.sb-item-badge.green{background:#059669;color:white}
+
+.sb-scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:6px 0}
+.sb-scroll::-webkit-scrollbar{width:3px}
+.sb-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15)}
+.sb-bottom{
+  margin-top:auto;padding:16px;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.sb-user{display:flex;align-items:center;gap:10px}
+.sb-user-av{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--p400),var(--p200));
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:white;
+}
+.sb-user-name{font-size:12px;font-weight:700;color:white}
+.sb-user-role{font-size:10px;color:rgba(255,255,255,.5);margin-top:1px}
+.sb-clock{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,.4);margin-top:10px;text-align:center}
+
+/* ════ MAIN ═══════════════════════════════════════════ */
+.main{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column;min-height:100vh;overflow:hidden;min-width:0;}
+
+/* ════ TOPBAR ═════════════════════════════════════════ */
+.topbar{
+  background:var(--bg2);border-bottom:1.5px solid var(--p75);
+  padding:0 28px;height:60px;
+  display:flex;align-items:center;gap:12px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(91,33,182,.06);
+  overflow:hidden;
+}
+.tb-page-title{font-size:15px;font-weight:800;color:var(--txt1);white-space:nowrap;flex-shrink:0}
+.tb-page-sub{font-size:12px;color:var(--txt4);margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:400px;flex-shrink:1}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.tb-badge{
+  background:var(--p50);border:1.5px solid var(--p150);
+  color:var(--p700);font-size:11px;font-weight:700;
+  padding:4px 12px;border-radius:20px;
+}
+.tb-live{
+  display:flex;align-items:center;gap:5px;
+  background:var(--g-bg);border:1.5px solid var(--g-border);
+  color:var(--g-dark);font-size:11px;font-weight:700;
+  padding:4px 12px;border-radius:20px;
+}
+.tb-live-dot{width:6px;height:6px;background:#059669;border-radius:50%;animation:pulse 1.4s infinite}
+
+/* ════ CONTENT ════════════════════════════════════════ */
+.content{padding:20px 24px;flex:1;overflow-y:auto;overflow-x:hidden;}
+.page{display:none}.page.active{display:block}
+
+/* ════ PAGE HEADER ════════════════════════════════════ */
+.page-header{margin-bottom:22px}
+.ph-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--p50);border:1.5px solid var(--p150);
+  color:var(--p600);font-size:11px;font-weight:700;
+  padding:3px 12px;border-radius:20px;letter-spacing:.4px;
+  margin-bottom:8px;
+}
+.ph-title{font-size:22px;font-weight:800;color:var(--txt1);letter-spacing:-.4px;margin-bottom:4px}
+.ph-sub{font-size:13px;color:var(--txt4);font-weight:400}
+
+/* ════ KPI ROW ════════════════════════════════════════ */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px;width:100%}
+.kpi{
+  background:var(--bg2);border:1.5px solid var(--p100);
+  border-radius:var(--rad2);padding:18px 16px;
+  box-shadow:var(--sh);position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s;
+}
+.kpi:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.kpi::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--p500),var(--p300));
+}
+.kpi-icon{font-size:18px;margin-bottom:8px}
+.kpi-val{
+  font-size:26px;font-weight:800;color:var(--txt1);
+  letter-spacing:-.5px;line-height:1;margin-bottom:3px;
+  font-family:'JetBrains Mono',monospace;
+}
+.kpi-lbl{font-size:11px;font-weight:600;color:var(--txt4);text-transform:uppercase;letter-spacing:.4px}
+.kpi-delta{
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:11px;font-weight:700;margin-top:7px;padding:2px 8px;border-radius:8px;
+}
+.up{background:var(--g-bg);color:var(--g-dark)}
+.dn{background:var(--r-bg);color:var(--r-dark)}
+.neu{background:var(--p50);color:var(--p700)}
+
+/* ════ GRID ═══════════════════════════════════════════ */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.g12{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-bottom:16px}
+
+/* ════ CARDS ══════════════════════════════════════════ */
+.card{
+  background:var(--bg2);border:1.5px solid var(--p100);
+  border-radius:var(--rad2);padding:20px;
+  box-shadow:var(--sh);
+}
+.card-title{
+  font-size:13px;font-weight:700;color:var(--txt1);
+  margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.ct-icon{
+  width:26px;height:26px;border-radius:7px;
+  background:var(--p50);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;
+}
+.card-sub{font-size:12px;color:var(--txt4);margin-bottom:12px;margin-top:-8px}
+
+/* ════ TABLE ══════════════════════════════════════════ */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{
+  text-align:left;padding:7px 10px;
+  font-size:10px;font-weight:700;color:var(--txt4);
+  text-transform:uppercase;letter-spacing:.5px;
+  border-bottom:1.5px solid var(--p75);background:var(--p25);
+}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--p50);color:var(--txt2);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--p10)}
+.tbl td strong{color:var(--txt1);font-weight:700}
+
+/* ════ BADGES ═════════════════════════════════════════ */
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px}
+.bg{background:var(--g-bg);color:var(--g-dark)}
+.ba{background:var(--a-bg);color:var(--a-dark)}
+.br{background:var(--r-bg);color:var(--r-dark)}
+.bp{background:var(--p50);color:var(--p700)}
+.bl{animation:pulse 2s infinite}
+
+/* ════ PROGRESS ═══════════════════════════════════════ */
+.pbar-wrap{margin-bottom:10px}
+.pbar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.pbar-label{font-size:12px;font-weight:600;color:var(--txt2)}
+.pbar-val{font-size:11px;font-weight:700;color:var(--p600);font-family:'JetBrains Mono',monospace}
+.pbar{height:7px;background:var(--p75);border-radius:4px;overflow:hidden}
+.pbar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--p500),var(--p300));transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.pbar-fill.green{background:linear-gradient(90deg,#059669,#34D399)}
+.pbar-fill.amber{background:linear-gradient(90deg,#D97706,#FCD34D)}
+.pbar-fill.red{background:linear-gradient(90deg,#DC2626,#FCA5A5)}
+
+/* ════ ALERT CARDS ════════════════════════════════════ */
+.alert{display:flex;gap:10px;padding:12px 14px;border-radius:var(--rad);margin-bottom:8px;align-items:flex-start}
+.alert-r{background:var(--r-bg);border:1.5px solid var(--r-border)}
+.alert-a{background:var(--a-bg);border:1.5px solid var(--a-border)}
+.alert-g{background:var(--g-bg);border:1.5px solid var(--g-border)}
+.alert-p{background:var(--p50);border:1.5px solid var(--p150)}
+.alert-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.alert-body{flex:1}
+.alert-title{font-size:12px;font-weight:700;margin-bottom:2px}
+.alert-r .alert-title{color:var(--r-dark)}
+.alert-a .alert-title{color:var(--a-dark)}
+.alert-g .alert-title{color:var(--g-dark)}
+.alert-p .alert-title{color:var(--p700)}
+.alert-desc{font-size:11px;color:var(--txt4);line-height:1.5}
+.alert-time{font-size:10px;color:var(--txt5);font-family:'JetBrains Mono',monospace;white-space:nowrap;margin-left:auto;padding-top:2px}
+
+/* ════ FEED ═══════════════════════════════════════════ */
+.feed{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow-y:auto}
+.fi{
+  display:flex;align-items:flex-start;gap:9px;
+  padding:9px 11px;border-radius:var(--rad);
+  background:var(--p10);border:1px solid var(--p75);
+  transition:background .2s;
+}
+.fi:hover{background:var(--p25)}
+.fi-ico{width:28px;height:28px;border-radius:7px;background:var(--p50);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.fi-body{flex:1;min-width:0}
+.fi-title{font-size:12px;font-weight:600;color:var(--txt1);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-sub{font-size:11px;color:var(--txt4)}
+.fi-time{font-size:10px;color:var(--p400);font-family:'JetBrains Mono',monospace;white-space:nowrap;flex-shrink:0}
+
+/* ════ SENTIMENT ══════════════════════════════════════ */
+.sent-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sent-label{font-size:12px;font-weight:600;color:var(--txt2);width:150px;flex-shrink:0}
+.sent-bar{flex:1;height:8px;background:var(--p75);border-radius:4px;overflow:hidden}
+.sent-fill{height:100%;border-radius:4px;transition:width 1.4s ease}
+.sent-pct{font-size:12px;font-weight:700;color:var(--txt1);width:34px;text-align:right;font-family:'JetBrains Mono',monospace}
+.sent-n{font-size:11px;color:var(--txt5);width:58px;text-align:right}
+
+/* ════ SCORE RING ═════════════════════════════════════ */
+.score-wrap{display:flex;align-items:center;gap:18px;padding:10px 0}
+.score-ring{position:relative;width:90px;height:90px;flex-shrink:0}
+.score-ring svg{transform:rotate(-90deg)}
+.score-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num{font-size:20px;font-weight:800;color:var(--txt1);font-family:'JetBrains Mono',monospace}
+.score-lbl{font-size:9px;font-weight:700;color:var(--txt4);text-transform:uppercase;letter-spacing:.3px}
+.score-rows{flex:1}
+.score-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--p50);font-size:12px}
+.score-row:last-child{border-bottom:none}
+.sr-lbl{color:var(--txt4)}
+.sr-val{font-weight:700;color:var(--p600);font-family:'JetBrains Mono',monospace}
+
+/* ════ PRED CARD ══════════════════════════════════════ */
+.pred{
+  background:linear-gradient(135deg,var(--p700),var(--p500));
+  border-radius:var(--rad2);padding:22px;color:white;
+  position:relative;overflow:hidden;
+}
+.pred::before{content:'';position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:rgba(255,255,255,.07);border-radius:50%}
+.pred::after{content:'';position:absolute;bottom:-25px;left:-25px;width:90px;height:90px;background:rgba(255,255,255,.05);border-radius:50%}
+.pred-label{font-size:10px;font-weight:700;opacity:.7;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.pred-val{font-size:34px;font-weight:800;font-family:'JetBrains Mono',monospace;letter-spacing:-1px;margin-bottom:3px}
+.pred-conf{font-size:12px;opacity:.8;margin-bottom:14px}
+.pred-line{font-size:11px;opacity:.7}
+.pred-bar{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-top:14px}
+.pred-bar-fill{height:100%;background:rgba(255,255,255,.75);border-radius:2px;width:89%}
+
+/* ════ CHURN LIST ═════════════════════════════════════ */
+.churn-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--p50)}
+.churn-row:last-child{border-bottom:none}
+.ch-av{width:32px;height:32px;border-radius:8px;background:var(--p75);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--p700);flex-shrink:0}
+.ch-info{flex:1;min-width:0}
+.ch-name{font-size:12px;font-weight:700;color:var(--txt1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-detail{font-size:11px;color:var(--txt4)}
+.ch-risk{font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.r-high{background:var(--r-bg);color:var(--r-dark)}
+.r-mid{background:var(--a-bg);color:var(--a-dark)}
+.btn-sm{padding:5px 11px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;border:none;background:var(--p500);color:white;transition:all .2s;white-space:nowrap}
+.btn-sm:hover{background:var(--p600);transform:translateY(-1px)}
+
+/* ════ SEGUIMIENTO TABLE ══════════════════════════════ */
+.seg-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--p50)}
+.seg-row:last-child{border-bottom:none}
+.seg-co{font-size:12px;font-weight:700;color:var(--txt1);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg-days{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;width:50px;text-align:center}
+.seg-reason{font-size:11px;color:var(--txt4);width:130px}
+.seg-next{font-size:11px;color:var(--p600);font-weight:600;width:100px}
+
+/* ════ COMPLIANCE ═════════════════════════════════════ */
+.comp-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--p50);font-size:12px}
+.comp-row:last-child{border-bottom:none}
+.comp-ico{font-size:15px;flex-shrink:0}
+.comp-txt{flex:1;color:var(--txt2)}
+.comp-status{font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;white-space:nowrap}
+
+/* ════ CHAT FLOTANTE ══════════════════════════════════ */
+.chat-fab{
+  position:fixed;bottom:28px;right:28px;z-index:9999;
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,var(--p500),var(--p700));
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  box-shadow:0 6px 24px rgba(91,33,182,.5),0 2px 8px rgba(91,33,182,.3);
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+}
+.chat-fab:hover{transform:scale(1.1);box-shadow:0 10px 32px rgba(91,33,182,.6)}
+.chat-fab.open{transform:rotate(45deg) scale(1.05)}
+.chat-fab-pip{
+  position:absolute;top:2px;right:2px;
+  width:16px;height:16px;border-radius:50%;
+  background:#EF4444;border:2px solid white;
+  font-size:8px;font-weight:800;color:white;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.chat-panel{
+  position:fixed;bottom:96px;right:28px;z-index:9998;
+  width:360px;
+  background:var(--bg2);border:1.5px solid var(--p150);
+  border-radius:var(--rad3);
+  box-shadow:0 16px 60px rgba(91,33,182,.2),0 4px 16px rgba(91,33,182,.1);
+  display:flex;flex-direction:column;
+  height:520px;
+  transform:scale(.9) translateY(20px);
+  opacity:0;pointer-events:none;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);
+  transform-origin:bottom right;
+}
+.chat-panel.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
+
+.cp-header{
+  background:linear-gradient(135deg,var(--p700),var(--p500));
+  padding:14px 16px;border-radius:var(--rad3) var(--rad3) 0 0;
+  display:flex;align-items:center;gap:10px;
+}
+.cp-av{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:16px;border:2px solid rgba(255,255,255,.3);flex-shrink:0}
+.cp-info{flex:1}
+.cp-name{font-size:13px;font-weight:700;color:white}
+.cp-role{font-size:10px;color:rgba(255,255,255,.7)}
+.cp-alive{display:flex;align-items:center;gap:4px;font-size:10px;color:rgba(255,255,255,.75);margin-top:2px}
+.cp-adot{width:5px;height:5px;background:#4ADE80;border-radius:50%;animation:pulse 1.5s infinite}
+.cp-frentes{
+  padding:8px 12px;border-bottom:1px solid var(--p75);
+  display:flex;gap:4px;background:var(--p10);
+}
+.cp-frente-btn{
+  flex:1;padding:5px 6px;border-radius:7px;font-size:10px;font-weight:700;
+  cursor:pointer;border:1.5px solid var(--p150);background:transparent;
+  color:var(--p600);transition:all .2s;text-align:center;
+}
+.cp-frente-btn.active{background:var(--p500);color:white;border-color:var(--p500)}
+.cp-frente-btn:hover:not(.active){background:var(--p50)}
+
+.cp-msgs{
+  flex:1;overflow-y:auto;padding:12px;
+  display:flex;flex-direction:column;gap:8px;
+  background:var(--p10);
+}
+.cmsg{display:flex;gap:7px;align-items:flex-start}
+.cmsg-ai{align-self:flex-start}
+.cmsg-u{align-self:flex-end;flex-direction:row-reverse}
+.cmsg-av{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--p500),var(--p300));
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:white;margin-top:2px;
+}
+.cmsg-bubble{padding:9px 12px;border-radius:12px;font-size:12px;line-height:1.5;max-width:100%}
+.cmsg-ai .cmsg-bubble{background:var(--bg2);color:var(--txt1);border:1px solid var(--p100);border-bottom-left-radius:3px;box-shadow:0 1px 4px rgba(91,33,182,.07)}
+.cmsg-u .cmsg-bubble{background:linear-gradient(135deg,var(--p600),var(--p500));color:white;border-bottom-right-radius:3px}
+.cmsg-time{font-size:9px;color:var(--txt5);margin-top:2px;font-family:'JetBrains Mono',monospace}
+.cmsg-u .cmsg-time{text-align:right}
+.typing-dots{display:flex;align-items:center;gap:3px;padding:9px 12px;background:var(--bg2);border:1px solid var(--p100);border-radius:12px;border-bottom-left-radius:3px;width:fit-content}
+.typing-dots span{width:5px;height:5px;background:var(--p400);border-radius:50%;animation:typing 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes typing{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+
+.cp-chips{padding:7px 10px;display:flex;gap:5px;flex-wrap:wrap;border-top:1px solid var(--p75);background:var(--bg2)}
+.chip{
+  padding:4px 10px;border-radius:14px;font-size:10.5px;font-weight:600;cursor:pointer;
+  background:var(--p50);color:var(--p700);border:1px solid var(--p150);
+  transition:all .2s;white-space:nowrap;
+}
+.chip:hover{background:var(--p500);color:white;border-color:var(--p500)}
+
+.cp-input-row{padding:10px 12px;border-top:1.5px solid var(--p75);background:var(--bg2);display:flex;gap:7px;align-items:center;border-radius:0 0 var(--rad3) var(--rad3)}
+.cp-input{
+  flex:1;background:var(--p10);border:1.5px solid var(--p150);
+  border-radius:20px;padding:8px 14px;font-size:12.5px;
+  font-family:'Plus Jakarta Sans',sans-serif;color:var(--txt1);outline:none;
+  transition:border-color .2s;
+}
+.cp-input:focus{border-color:var(--p400);background:white}
+.cp-input::placeholder{color:var(--txt5)}
+.cp-send{
+  width:34px;height:34px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--p500),var(--p600));
+  color:white;font-size:14px;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;flex-shrink:0;
+}
+.cp-send:hover{transform:scale(1.08);box-shadow:0 3px 10px rgba(91,33,182,.4)}
+
+/* ════ MINI BARS ══════════════════════════════════════ */
+.mini-bars{display:flex;align-items:flex-end;gap:2px;height:40px;margin-top:8px}
+.mb{flex:1;border-radius:2px 2px 0 0;background:var(--p200);transition:height .5s ease;min-height:3px}
+.mb.hi{background:var(--p500)}
+
+/* ════ RESPONSIVE ═════════════════════════════════════ */
+@media(max-width:1100px){.g2,.g12{grid-template-columns:1fr}}
+@media(max-width:900px){.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  .sidebar{width:220px;--sidebar:220px}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr}
+  .chat-panel{width:320px;right:16px}
+  .chat-fab{right:16px;bottom:16px}
+  .content{padding:16px 18px}
+}
+
+/* ════ CONV MODAL ═════════════════════════════════ */
+.modal-overlay{position:fixed;inset:0;z-index:5000;background:rgba(26,5,51,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--bg2);border:1.5px solid var(--p150);border-radius:var(--rad3);width:100%;max-width:700px;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(91,33,182,.25);transform:translateY(20px);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.modal-overlay.open .modal-box{transform:translateY(0)}
+.modal-head{padding:18px 20px;border-bottom:1.5px solid var(--p75);display:flex;align-items:flex-start;gap:12px}
+.modal-av{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+.modal-av-wa{background:linear-gradient(135deg,#25D366,#128C7E)}
+.modal-av-call{background:linear-gradient(135deg,var(--p500),var(--p700))}
+.modal-head-info{flex:1}
+.modal-head-name{font-size:15px;font-weight:800;color:var(--txt1);margin-bottom:2px}
+.modal-head-meta{font-size:12px;color:var(--txt4);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.modal-head-actions{display:flex;gap:8px;margin-left:auto;flex-shrink:0}
+.mh-btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:none;transition:all .2s;display:flex;align-items:center;gap:5px}
+.mh-btn-call{background:linear-gradient(135deg,var(--p500),var(--p700));color:white}
+.mh-btn-call:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(91,33,182,.4)}
+.mh-btn-human{background:var(--g-bg);color:var(--g-dark);border:1.5px solid var(--g-border)}
+.mh-btn-human:hover{background:#BBF7D0}
+.mh-btn-close{background:var(--p50);color:var(--p700);border:1.5px solid var(--p150);padding:7px 12px}
+.mh-btn-close:hover{background:var(--p100)}
+.modal-tabs{display:flex;gap:0;border-bottom:1.5px solid var(--p75);background:var(--p10)}
+.modal-tab{padding:10px 18px;font-size:12px;font-weight:600;color:var(--txt4);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1.5px;transition:all .2s;background:none;border-top:none;border-left:none;border-right:none}
+.modal-tab:hover{color:var(--p600)}
+.modal-tab.active{color:var(--p600);border-bottom-color:var(--p500);font-weight:700}
+.modal-body{flex:1;overflow-y:auto;padding:18px 20px}
+/* Conversación burbuja */
+.conv-wrap{display:flex;flex-direction:column;gap:10px}
+.conv-msg{display:flex;gap:8px;align-items:flex-end;max-width:78%}
+.conv-msg-out{align-self:flex-end;flex-direction:row-reverse}
+.conv-msg-in{align-self:flex-start}
+.conv-bubble{padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5}
+.conv-msg-in .conv-bubble{background:var(--p25);color:var(--txt1);border:1px solid var(--p100);border-bottom-left-radius:3px}
+.conv-msg-out .conv-bubble{background:linear-gradient(135deg,var(--p600),var(--p500));color:white;border-bottom-right-radius:3px}
+.conv-meta{font-size:10px;color:var(--txt5);font-family:'JetBrains Mono',monospace;margin-bottom:2px}
+.conv-msg-out .conv-meta{text-align:right}
+.conv-system{text-align:center;font-size:11px;color:var(--txt5);padding:6px 12px;background:var(--p10);border-radius:20px;border:1px solid var(--p75);margin:6px auto;max-width:300px}
+.vera-tag{display:inline-flex;align-items:center;gap:4px;background:var(--p50);color:var(--p700);font-size:10px;font-weight:700;padding:2px 8px;border-radius:8px;margin-top:4px}
+/* Briefing */
+.brief-section{margin-bottom:16px}
+.brief-label{font-size:11px;font-weight:700;color:var(--txt4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.brief-val{font-size:13px;color:var(--txt1);font-weight:500;line-height:1.5}
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.brief-item{background:var(--p10);border:1px solid var(--p75);border-radius:var(--rad);padding:10px 12px}
+.brief-item-label{font-size:10px;font-weight:700;color:var(--txt4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.brief-item-val{font-size:13px;font-weight:700;color:var(--txt1)}
+/* Clickable feed items */
+.fi{cursor:pointer}
+.fi:hover{background:var(--p50);border-color:var(--p200)}
+.fi-clickable-hint{font-size:9px;color:var(--p400);margin-top:2px}
+</style>
+</head>
+<body>
+
+<!-- ════ SIDEBAR ════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-row">
+      <div class="sb-logo-icon">N</div>
+      <div>
+        <div class="sb-logo-name">NEXUS DataCloud</div>
+        <div class="sb-logo-sub">VALE · Sistema Operativo</div>
+      </div>
+    </div>
+    <div class="sb-status">
+      <div class="sb-status-dot"></div>
+      Todos los sistemas activos
+    </div>
+  </div>
+
+  <div class="sb-scroll">
+  <div class="sb-section-label">Frentes Operativos</div>
+  <div class="sb-item active" onclick="showPage('exec',this)">
+    <div class="sb-item-icon">⚡</div>
+    <div class="sb-item-label">Ejecución</div>
+    <div class="sb-item-badge green">LIVE</div>
+  </div>
+  <div class="sb-item" onclick="showPage('audit',this)">
+    <div class="sb-item-icon">🔍</div>
+    <div class="sb-item-label">Auditoría</div>
+    <div class="sb-item-badge red">3 alertas</div>
+  </div>
+  <div class="sb-item" onclick="showPage('intel',this)">
+    <div class="sb-item-icon">🧠</div>
+    <div class="sb-item-label">Inteligencia</div>
+    <div class="sb-item-badge">Pred. $4.2M</div>
+  </div>
+
+  <div class="sb-section-label">Seguimiento</div>
+  <div class="sb-item" onclick="showPage('followup',this)">
+    <div class="sb-item-icon">🔁</div>
+    <div class="sb-item-label">Seguimiento 7 días</div>
+    <div class="sb-item-badge red">47 pendientes</div>
+  </div>
+  <div class="sb-item" onclick="showPage('pipeline',this)">
+    <div class="sb-item-icon">🎯</div>
+    <div class="sb-item-label">Pipeline Activo</div>
+    <div class="sb-item-badge">$1.8M</div>
+  </div>
+
+  <div class="sb-section-label">Sistema</div>
+  <div class="sb-item" onclick="showPage('base',this)">
+    <div class="sb-item-icon">📦</div>
+    <div class="sb-item-label">Base 13,000</div>
+    <div class="sb-item-badge">71% activa</div>
+  </div>
+  <div class="sb-item" onclick="showPage('handoff',this)">
+    <div class="sb-item-icon">🤝</div>
+    <div class="sb-item-label">Handoff Ejecutivo</div>
+    <div class="sb-item-badge red">12 pendientes</div>
+  </div>
+  <div class="sb-item" onclick="showPage('prospecting',this)">
+    <div class="sb-item-icon">🔎</div>
+    <div class="sb-item-label">Prospección IA</div>
+    <div class="sb-item-badge">LinkedIn · Lusha</div>
+  </div>
+  <div class="sb-item" onclick="showPage('config',this)">
+    <div class="sb-item-icon">⚙️</div>
+    <div class="sb-item-label">Configuración</div>
+  </div>
+
+  </div><!-- /sb-scroll -->
+  <div class="sb-bottom">
+    <div class="sb-user">
+      <div class="sb-user-av">OS</div>
+      <div>
+        <div class="sb-user-name">Oscar Romero</div>
+        <div class="sb-user-role">CEO · VintizAI</div>
+      </div>
+    </div>
+    <div class="sb-clock" id="clock">--:--:--</div>
+  </div>
+</aside>
+
+<!-- ════ MAIN ════════════════════════════════════════ -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <span class="tb-page-title" id="tb-title" style="white-space:nowrap;flex-shrink:0">⚡ Frente 1 — Ejecución</span>
+    <span class="tb-page-sub" id="tb-sub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw;display:inline-block;vertical-align:middle">Nicolás · Cindy · Pipeline en tiempo real</span>
+    <div class="tb-right">
+      <span class="tb-badge">VALE 2025</span>
+      <span class="tb-live"><div class="tb-live-dot"></div>Sistema activo</span>
+    </div>
+  </header>
+
+  <div class="content">
+
+  <!-- ════════════════════════════════════════════════
+       FRENTE 1 — EJECUCIÓN
+  ════════════════════════════════════════════════ -->
+  <div class="page active" id="page-exec">
+    <div class="page-header">
+      <div class="ph-tag">⚡ Frente 1 · Ejecución</div>
+      <div class="ph-title">Nicolás & Cindy — Agentes en Operación</div>
+      <div class="ph-sub">WhatsApp outbound + Llamadas inbound · Sin intervención humana hasta el demo</div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-icon">💬</div><div class="kpi-val" data-c="1247">0</div><div class="kpi-lbl">Conversaciones Hoy</div><div class="kpi-delta up">↑ +18% vs ayer</div></div>
+      <div class="kpi"><div class="kpi-icon">📋</div><div class="kpi-val" data-c="847">0</div><div class="kpi-lbl">Prospectos Contactados</div><div class="kpi-delta up">↑ 36% resp.</div></div>
+      <div class="kpi"><div class="kpi-icon">📅</div><div class="kpi-val" data-c="23">0</div><div class="kpi-lbl">Demos Agendadas</div><div class="kpi-delta up">↑ Meta 5/día</div></div>
+      <div class="kpi"><div class="kpi-icon">💰</div><div class="kpi-val" id="kpi-pipe">$0</div><div class="kpi-lbl">Pipeline Generado</div><div class="kpi-delta up">↑ USD semana</div></div>
+      <div class="kpi"><div class="kpi-icon">📊</div><div class="kpi-val" data-c="36" data-suf="%">0</div><div class="kpi-lbl">Tasa de Contacto</div><div class="kpi-delta neu">Meta 35%+</div></div>
+      <div class="kpi"><div class="kpi-icon">⚡</div><div class="kpi-val">2.8m</div><div class="kpi-lbl">Resp. Inbound</div><div class="kpi-delta up">↑ Regla &lt;3min</div></div>
+    </div>
+
+    <div class="g2">
+      <!-- Nicolás -->
+      <div class="card">
+        <div class="card-title"><div class="ct-icon">💬</div>Nicolás Torres — WhatsApp Outbound</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <span class="badge bp bl">● EN PROSPECCIÓN</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--p600);font-weight:700" id="nico-n">847 enviados hoy</span>
+        </div>
+        <div class="feed" id="nico-feed">
+          <div class="fi" onclick="openConv('wa','tekHome')"><div class="fi-ico">📤</div><div class="fi-body"><div class="fi-title">TekHome Colombia — Apertura enviada</div><div class="fi-sub">Disparador: Nueva bodega Medellín · Score 87/100</div><div class="fi-clickable-hint">👆 Ver conversación</div></div><div class="fi-time">ahora</div></div>
+          <div class="fi" onclick="openConv('wa','bancoAndino')"><div class="fi-ico">✅</div><div class="fi-body"><div class="fi-title">Banco Andino — Demo agendada Mar 10am</div><div class="fi-sub">Arg: CLOUD Act + SFC 010 · $420K/año</div><div class="fi-clickable-hint">👆 Ver conversación</div></div><div class="fi-time">4m</div></div>
+          <div class="fi" onclick="openConv('wa','clinicaRosa')"><div class="fi-ico">💬</div><div class="fi-body"><div class="fi-title">Clínica Santa Rosa — En conversación</div><div class="fi-sub">"Ya tenemos AWS" → Manejando egress fees</div><div class="fi-clickable-hint">👆 Ver conversación</div></div><div class="fi-time">8m</div></div>
+          <div class="fi"><div class="fi-ico">🔄</div><div class="fi-body"><div class="fi-title">Min. TIC México — Reactivación día 7</div><div class="fi-sub">Sin respuesta semana pasada · Mensaje seguimiento</div></div><div class="fi-time">14m</div></div>
+          <div class="fi"><div class="fi-ico">📤</div><div class="fi-body"><div class="fi-title">Almacenes Éxito — Apertura enviada</div><div class="fi-sub">Disparador: Vacante "Cloud Engineer" activa LinkedIn</div></div><div class="fi-time">19m</div></div>
+        </div>
+      </div>
+
+      <!-- Cindy -->
+      <div class="card">
+        <div class="card-title"><div class="ct-icon">📞</div>Cindy — Llamadas Inbound (Formulario Web)</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <span class="badge bg bl">● LLAMADA ACTIVA</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g-dark);font-weight:700">Resp. &lt;3min: 91%</span>
+        </div>
+        <div class="feed" id="cindy-feed">
+          <div class="fi" onclick="openConv('call','ricardoTekHome')"><div class="fi-ico">📞</div><div class="fi-body"><div class="fi-title">Ricardo Montoya (TekHome) — Llamada activa 2:34</div><div class="fi-sub">AWS → Egress fees · Score prospecto: positivo</div><div class="fi-clickable-hint">👆 Ver transcripción</div></div><div class="fi-time">ahora</div></div>
+          <div class="fi" onclick="openConv('call','anaPerez')"><div class="fi-ico">✅</div><div class="fi-body"><div class="fi-title">Ana Pérez (IPS Norte) — Demo agendada Vie 11am</div><div class="fi-sub">Salud · Resolución 2654 MinSalud · $95K/año</div><div class="fi-clickable-hint">👆 Ver transcripción</div></div><div class="fi-time">6m</div></div>
+          <div class="fi"><div class="fi-ico">⏰</div><div class="fi-body"><div class="fi-title">Luis Herrera — 2do intento en 10 min</div><div class="fi-sub">Sin respuesta primer intento · Reintento automático</div></div><div class="fi-time">9m</div></div>
+          <div class="fi"><div class="fi-ico">🔁</div><div class="fi-body"><div class="fi-title">Grupo Éxito — Transferido a especialista</div><div class="fi-sub">Solicitó arquitecto de soluciones · Handoff completo</div></div><div class="fi-time">23m</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pipeline demos -->
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title"><div class="ct-icon">🎯</div>Demos Agendadas Esta Semana</div>
+      <table class="tbl">
+        <thead><tr><th>Empresa</th><th>Sector</th><th>Proveedor</th><th>Dolor Principal</th><th>Valor Est. / Año</th><th>Demo</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>TekHome Colombia</strong></td><td>Retail</td><td>AWS</td><td>Egress fees $12K/mes</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$180,000</td><td style="font-weight:600">Mar 10am</td><td><span class="badge bg">✓ Confirmada</span></td></tr>
+          <tr><td><strong>Banco Andino</strong></td><td>Financiero</td><td>AWS</td><td>CLOUD Act · SFC 010</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$420,000</td><td style="font-weight:600">Mié 2pm</td><td><span class="badge bg">✓ Confirmada</span></td></tr>
+          <tr><td><strong>Clínica Santa Rosa</strong></td><td>Salud</td><td>DC Local</td><td>Sin Tier III · Min Salud</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$95,000</td><td style="font-weight:600">Jue 11am</td><td><span class="badge ba">⏳ Por confirmar</span></td></tr>
+          <tr><td><strong>Ministerio TIC MX</strong></td><td>Gobierno</td><td>Azure</td><td>Soberanía de datos</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$650,000</td><td style="font-weight:600">Vie 9am</td><td><span class="badge bp">→ En proceso</span></td></tr>
+          <tr><td><strong>Logística Andina</strong></td><td>Logística</td><td>VMware</td><td>Broadcom +280%</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$140,000</td><td style="font-weight:600">Lun próx.</td><td><span class="badge bg">✓ Confirmada</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       FRENTE 2 — AUDITORÍA
+  ════════════════════════════════════════════════ -->
+  <div class="page" id="page-audit">
+    <div class="page-header">
+      <div class="ph-tag">🔍 Frente 2 · Auditoría</div>
+      <div class="ph-title">Vera — Auditoría 100% en Tiempo Real</div>
+      <div class="ph-sub">Sentimiento · Calidad · Cumplimiento normativo · Alertas · Aviso de privacidad</div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-icon">🎙️</div><div class="kpi-val" data-c="1247">0</div><div class="kpi-lbl">Auditadas Hoy</div><div class="kpi-delta up">100% del total</div></div>
+      <div class="kpi"><div class="kpi-icon">😊</div><div class="kpi-val">68%</div><div class="kpi-lbl">Sentimiento Positivo</div><div class="kpi-delta up">↑ +5% vs ayer</div></div>
+      <div class="kpi"><div class="kpi-icon">✍️</div><div class="kpi-val">36</div><div class="kpi-lbl">Listos para Firmar</div><div class="kpi-delta dn">Acción urgente</div></div>
+      <div class="kpi"><div class="kpi-icon">😤</div><div class="kpi-val">96</div><div class="kpi-lbl">Molestos / Precio</div><div class="kpi-delta neu">8% del total</div></div>
+      <div class="kpi"><div class="kpi-icon">⭐</div><div class="kpi-val">84</div><div class="kpi-lbl">Score Calidad</div><div class="kpi-delta up">↑ Meta: 80+</div></div>
+      <div class="kpi"><div class="kpi-icon">✅</div><div class="kpi-val">99.1%</div><div class="kpi-lbl">Cumplimiento Legal</div><div class="kpi-delta up">Habeas Data OK</div></div>
+    </div>
+
+    <div class="g2">
+      <!-- Termómetro sentimiento -->
+      <div class="card">
+        <div class="card-title"><div class="ct-icon">🌡️</div>Termómetro de Sentimiento — Hoy</div>
+        <div class="card-sub">De las 1,247 conversaciones auditadas por Vera</div>
+        <div class="sent-row"><div class="sent-label">😊 Interesados</div><div class="sent-bar"><div class="sent-fill pbar-fill" style="width:0%" id="s1"></div></div><div class="sent-pct">68%</div><div class="sent-n">816 leads</div></div>
+        <div class="sent-row"><div class="sent-label">⏳ Sin presupuesto ahora</div><div class="sent-bar"><div class="sent-fill pbar-fill amber" style="width:0%" id="s2"></div></div><div class="sent-pct">21%</div><div class="sent-n">252 leads</div></div>
+        <div class="sent-row"><div class="sent-label">😤 Molestos por precio</div><div class="sent-bar"><div class="sent-fill pbar-fill red" style="width:0%" id="s3"></div></div><div class="sent-pct">8%</div><div class="sent-n">96 leads</div></div>
+        <div class="sent-row"><div class="sent-label">✍️ Listos para firmar</div><div class="sent-bar"><div class="sent-fill" style="width:0%;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--p700),var(--p400));transition:width 1.4s ease" id="s4"></div></div><div class="sent-pct">3%</div><div class="sent-n">36 leads</div></div>
+        <div class="alert alert-r" style="margin-top:12px">
+          <div class="alert-icon">🔴</div>
+          <div class="alert-body">
+            <div class="alert-title">36 leads listos para firmar — intervención humana urgente</div>
+            <div class="alert-desc">Vera detectó señales de cierre. El especialista debe contactarlos antes de 2 horas.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score de calidad -->
+      <div class="card">
+        <div class="card-title"><div class="ct-icon">⭐</div>Score de Calidad por Agente</div>
+        <div class="score-wrap">
+          <div class="score-ring">
+            <svg width="90" height="90" viewBox="0 0 90 90">
+              <circle cx="45" cy="45" r="36" fill="none" stroke="#E9E4FF" stroke-width="9"/>
+              <circle cx="45" cy="45" r="36" fill="none" stroke="#7C3AED" stroke-width="9" stroke-dasharray="226.2" stroke-dashoffset="36.2" stroke-linecap="round"/>
+            </svg>
+            <div class="score-inner"><div class="score-num">84</div><div class="score-lbl">Promedio</div></div>
+          </div>
+          <div class="score-rows">
+            <div class="score-row"><span class="sr-lbl">Nicolás (WhatsApp)</span><span class="sr-val">87/100</span></div>
+            <div class="score-row"><span class="sr-lbl">Cindy (Voz)</span><span class="sr-val">91/100</span></div>
+            <div class="score-row"><span class="sr-lbl">Aviso de privacidad</span><span class="sr-val">99.1%</span></div>
+            <div class="score-row"><span class="sr-lbl">Promesas válidas</span><span class="sr-val">100%</span></div>
+            <div class="score-row"><span class="sr-lbl">Objeciones bien manejadas</span><span class="sr-val">94%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alertas activas -->
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title"><div class="ct-icon">🚨</div>Alertas Activas — Vera en Tiempo Real</div>
+      <div class="alert alert-r"><div class="alert-icon">🔴</div><div class="alert-body"><div class="alert-title">Frustración alta — Banco Central MX · Ricardo Flores</div><div class="alert-desc">Tono negativo detectado en 3 mensajes. Motivo: precio percibido como alto. Acción: intervención senior con propuesta de análisis TCO gratuito.</div></div><div class="alert-time">hace 2m</div></div>
+      <div class="alert alert-r"><div class="alert-icon">🔴</div><div class="alert-body"><div class="alert-title">Señal de cierre — IPS Norte · 3 leads activos</div><div class="alert-desc">Detectado: "cuándo empezamos", "quiero la propuesta", "hablar con el técnico". Contacto del closer en menos de 1 hora.</div></div><div class="alert-time">hace 5m</div></div>
+      <div class="alert alert-a"><div class="alert-icon">🟡</div><div class="alert-body"><div class="alert-title">Aviso de privacidad omitido — 2 conversaciones</div><div class="alert-desc">Protocolo de Habeas Data no mencionado al inicio. Marcadas para revisión. Sin riesgo legal activo — corregido en conversaciones siguientes.</div></div><div class="alert-time">hace 18m</div></div>
+      <div class="alert alert-g"><div class="alert-icon">🟢</div><div class="alert-body"><div class="alert-title">Encriptación y seguridad — Todo dentro del servidor NEXUS</div><div class="alert-desc">Cero fugas de datos. Todos los datos procesados en infraestructura NEXUS. LGPD Brasil · Habeas Data Colombia · LFPDPPP México — 100%.</div></div><div class="alert-time">continuo</div></div>
+    </div>
+
+    <!-- Compliance -->
+    <div class="card">
+      <div class="card-title"><div class="ct-icon">⚖️</div>Cumplimiento Normativo — Checklist Automático Vera</div>
+      <div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt">Aviso de privacidad pronunciado al inicio (Habeas Data · Ley 1581 Colombia)</div><span class="comp-status badge bg">99.1% cumplido</span></div>
+      <div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt">Sin promesas de precio sin respaldo contractual en llamadas e interacciones</div><span class="comp-status badge bg">100% cumplido</span></div>
+      <div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt">Datos almacenados en servidores NEXUS — sin transferencia a terceros no autorizados</div><span class="comp-status badge bg">Activo</span></div>
+      <div class="comp-row"><div class="comp-ico">⚠️</div><div class="comp-txt">2 conversaciones sin aviso de privacidad inicial — pendientes de revisión manual</div><span class="comp-status badge ba">En revisión</span></div>
+      <div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt">Grabación consentida informada a prospectos en llamadas de voz (Cindy)</div><span class="comp-status badge bg">100% cumplido</span></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       FRENTE 3 — INTELIGENCIA
+  ════════════════════════════════════════════════ -->
+  <div class="page" id="page-intel">
+    <div class="page-header">
+      <div class="ph-tag">🧠 Frente 3 · Inteligencia</div>
+      <div class="ph-title">Atlas — Dashboard Predictivo</div>
+      <div class="ph-sub">Proyección de facturación · Scoring de propensión · Churn · Flujo de caja</div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-icon">🔮</div><div class="kpi-val">$4.2M</div><div class="kpi-lbl">Proyección 30 días</div><div class="kpi-delta up">89% certeza</div></div>
+      <div class="kpi"><div class="kpi-icon">📈</div><div class="kpi-val">$1.8M</div><div class="kpi-lbl">Pipeline Calificado</div><div class="kpi-delta up">23 deals activos</div></div>
+      <div class="kpi"><div class="kpi-icon">🎯</div><div class="kpi-val">18.4%</div><div class="kpi-lbl">Tasa de Cierre</div><div class="kpi-delta up">↑ Meta: 15%</div></div>
+      <div class="kpi"><div class="kpi-icon">⚡</div><div class="kpi-val">3</div><div class="kpi-lbl">Alertas Churn</div><div class="kpi-delta dn">Clientes en riesgo</div></div>
+      <div class="kpi"><div class="kpi-icon">💡</div><div class="kpi-val">87</div><div class="kpi-lbl">Score Prom. Leads</div><div class="kpi-delta up">Base 13K activa</div></div>
+      <div class="kpi"><div class="kpi-icon">🏆</div><div class="kpi-val">$180K</div><div class="kpi-lbl">Ticket Promedio</div><div class="kpi-delta neu">USD/año contrato</div></div>
+    </div>
+
+    <div class="g2" style="margin-bottom:16px">
+      <!-- Predicción -->
+      <div class="pred">
+        <div style="position:relative;z-index:1">
+          <div class="pred-label">Predicción de Cierre — Próximos 30 días</div>
+          <div class="pred-val">$4,200,000 USD</div>
+          <div class="pred-conf">89% de certeza · Basado en 23 deals activos e historial de cierre</div>
+          <div class="pred-line">Cloud Privada: $2.1M · Colocation: $1.4M · DR: $700K</div>
+          <div class="pred-bar"><div class="pred-bar-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- Rendimiento por sector -->
+      <div class="card">
+        <div class="card-title"><div class="ct-icon">📊</div>Rendimiento por Sector</div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">🏦 Financiero</span><span class="pbar-val">22% cierre · $1.2M</span></div><div class="pbar"><div class="pbar-fill" style="width:0%" id="sec1"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">🏥 Salud</span><span class="pbar-val">24% cierre · $1.1M</span></div><div class="pbar"><div class="pbar-fill" style="width:0%" id="sec2"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">🏛️ Gobierno</span><span class="pbar-val">19% cierre · $890K</span></div><div class="pbar"><div class="pbar-fill" style="width:0%" id="sec3"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">🛒 Retail</span><span class="pbar-val">15% cierre · $540K</span></div><div class="pbar"><div class="pbar-fill" style="width:0%" id="sec4"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">🚛 Logística</span><span class="pbar-val">14% cierre · $460K</span></div><div class="pbar"><div class="pbar-fill" style="width:0%" id="sec5"></div></div></div>
+      </div>
+    </div>
+
+    <!-- Top leads -->
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title"><div class="ct-icon">🎯</div>Top Leads por Score Atlas — Atacar Esta Semana</div>
+      <table class="tbl">
+        <thead><tr><th>Empresa</th><th>Sector</th><th>Score</th><th>Valor Est.</th><th>Probabilidad</th><th>Próximo Paso</th></tr></thead>
+        <tbody>
+          <tr><td><strong>TekHome Colombia</strong></td><td>Retail</td><td style="font-family:monospace;font-weight:800;color:var(--g-dark)">94/100</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$180K</td><td><span class="badge bg">87%</span></td><td><span class="badge bp">Demo Mar 10am</span></td></tr>
+          <tr><td><strong>Ministerio TIC MX</strong></td><td>Gobierno</td><td style="font-family:monospace;font-weight:800;color:var(--g-dark)">91/100</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$650K</td><td><span class="badge bg">83%</span></td><td><span class="badge bp">Demo Vie 9am</span></td></tr>
+          <tr><td><strong>Banco Andino</strong></td><td>Financiero</td><td style="font-family:monospace;font-weight:800;color:var(--g-dark)">89/100</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$420K</td><td><span class="badge bg">81%</span></td><td><span class="badge bp">Demo Mié 2pm</span></td></tr>
+          <tr><td><strong>Red IPS Norte</strong></td><td>Salud</td><td style="font-family:monospace;font-weight:800;color:#D97706">87/100</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$95K</td><td><span class="badge ba">74%</span></td><td><span class="badge ba">Confirmar demo</span></td></tr>
+          <tr><td><strong>Logística Andina</strong></td><td>Logística</td><td style="font-family:monospace;font-weight:800;color:#D97706">78/100</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$140K</td><td><span class="badge ba">71%</span></td><td><span class="badge bp">Demo Lun próx.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Churn -->
+    <div class="card">
+      <div class="card-title"><div class="ct-icon">⚡</div>Alertas de Churn — Clientes Activos en Riesgo</div>
+      <div class="alert alert-r" style="margin-bottom:12px"><div class="alert-icon">🔴</div><div class="alert-body"><div class="alert-title">Atlas detectó 3 clientes con señales de fuga</div><div class="alert-desc">Patrón: aumento de tickets + reducción consumo + consultas sobre portabilidad de datos. Actuar esta semana.</div></div></div>
+      <div class="churn-row"><div class="ch-av">GD</div><div class="ch-info"><div class="ch-name">García Distribuciones · Cliente desde 2021</div><div class="ch-detail">8 tickets en 30 días · Consumo -35% · Preguntó "exportar datos"</div></div><span class="ch-risk r-high">Alto riesgo</span><button class="btn-sm" onclick="showChat()">Intervenir</button></div>
+      <div class="churn-row"><div class="ch-av">TL</div><div class="ch-info"><div class="ch-name">Transportes Llorente · Cliente desde 2020</div><div class="ch-detail">5 tickets sin resolución · Contrato vence en 45 días</div></div><span class="ch-risk r-mid">Medio riesgo</span><button class="btn-sm" onclick="showChat()">Agendar</button></div>
+      <div class="churn-row"><div class="ch-av">SA</div><div class="ch-info"><div class="ch-name">Servicios Andinos · Cliente desde 2022</div><div class="ch-detail">Sin login 21 días · NPS: 6/10 en última encuesta</div></div><span class="ch-risk r-mid">Medio riesgo</span><button class="btn-sm" onclick="showChat()">Contactar</button></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       SEGUIMIENTO 7 DÍAS
+  ════════════════════════════════════════════════ -->
+  <div class="page" id="page-followup">
+    <div class="page-header">
+      <div class="ph-tag">🔁 Seguimiento · Reactivación</div>
+      <div class="ph-title">Seguimiento Automático — 7 Días sin Respuesta</div>
+      <div class="ph-sub">El sistema detecta prospectos sin interacción y los reactiva automáticamente con un mensaje de seguimiento personalizado</div>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-icon">🔁</div><div class="kpi-val">47</div><div class="kpi-lbl">Pendientes Reactivar</div><div class="kpi-delta dn">Esta semana</div></div>
+      <div class="kpi"><div class="kpi-icon">✅</div><div class="kpi-val">128</div><div class="kpi-lbl">Reactivados Mes</div><div class="kpi-delta up">↑ 34% responden</div></div>
+      <div class="kpi"><div class="kpi-icon">📅</div><div class="kpi-val">18</div><div class="kpi-lbl">Demos desde Reactivación</div><div class="kpi-delta up">↑ 14% del total demos</div></div>
+      <div class="kpi"><div class="kpi-icon">⏱️</div><div class="kpi-val">7d</div><div class="kpi-lbl">Ventana de Reactivación</div><div class="kpi-delta neu">Regla automática</div></div>
+    </div>
+
+    <div class="alert alert-p" style="margin-bottom:16px">
+      <div class="alert-icon">💡</div>
+      <div class="alert-body">
+        <div class="alert-title">¿Cómo funciona el seguimiento automático?</div>
+        <div class="alert-desc">Si un prospecto recibe el mensaje de apertura y no responde en 7 días, el sistema envía automáticamente: <strong>"Hola [Nombre], vi que no tuvimos oportunidad de conversar. Si tiene alguna duda técnica sobre [tema], con gusto la resolvemos. También podemos extenderle una sesión de análisis gratuita. ¿Le funciona esta semana?"</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="ct-icon">🔁</div>Prospectos Pendientes de Reactivación — Esta Semana</div>
+      <table class="tbl">
+        <thead><tr><th>Empresa</th><th>Sector</th><th>Días sin respuesta</th><th>Motivo probable</th><th>Próximo mensaje</th><th>Score</th><th>Acción</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Hospital San Rafael</strong></td><td>Salud</td><td style="font-family:monospace;font-weight:700;color:var(--r-dark)">8 días</td><td>Presupuesto pendiente</td><td>Hoy 10am</td><td><span class="badge bg">88/100</span></td><td><span class="badge br">Urgente</span></td></tr>
+          <tr><td><strong>Ministerio Salud CO</strong></td><td>Gobierno</td><td style="font-family:monospace;font-weight:700;color:var(--r-dark)">7 días</td><td>Aprobación interna</td><td>Hoy 2pm</td><td><span class="badge bg">85/100</span></td><td><span class="badge br">Urgente</span></td></tr>
+          <tr><td><strong>Almacenes 14</strong></td><td>Retail</td><td style="font-family:monospace;font-weight:700;color:#D97706">7 días</td><td>Evaluando opciones</td><td>Mañana 9am</td><td><span class="badge ba">72/100</span></td><td><span class="badge ba">Pronto</span></td></tr>
+          <tr><td><strong>Claro Empresas MX</strong></td><td>Telecom</td><td style="font-family:monospace;font-weight:700;color:#D97706">7 días</td><td>Tomador de decisión</td><td>Mañana 11am</td><td><span class="badge ba">69/100</span></td><td><span class="badge ba">Pronto</span></td></tr>
+          <tr><td><strong>IPS Centro Salud</strong></td><td>Salud</td><td style="font-family:monospace;font-weight:700;color:var(--p600)">7 días</td><td>Sin respuesta simple</td><td>Jue 10am</td><td><span class="badge bp">65/100</span></td><td><span class="badge bp">Programado</span></td></tr>
+          <tr><td><strong>Transportes Nacional</strong></td><td>Logística</td><td style="font-family:monospace;font-weight:700;color:var(--p600)">7 días</td><td>VMware contrato activo</td><td>Jue 2pm</td><td><span class="badge bp">61/100</span></td><td><span class="badge bp">Programado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title"><div class="ct-icon">📊</div>Tasa de Respuesta a Reactivaciones</div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">Responden tras reactivación</span><span class="pbar-val">34%</span></div><div class="pbar"><div class="pbar-fill" style="width:0%" id="rr1"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">Se convierten en demo</span><span class="pbar-val">18%</span></div><div class="pbar"><div class="pbar-fill" style="width:0%" id="rr2"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">Cierran después de demo</span><span class="pbar-val">22%</span></div><div class="pbar"><div class="pbar-fill" style="width:0%" id="rr3"></div></div></div>
+        <div style="margin-top:14px;padding:12px;background:var(--g-bg);border:1px solid var(--g-border);border-radius:var(--rad)">
+          <div style="font-size:12px;font-weight:700;color:var(--g-dark);margin-bottom:3px">📌 Insight clave</div>
+          <div style="font-size:11px;color:var(--g-dark)">El 14% de todos los contratos cerrados este mes vienen de leads reactivados al día 7. El seguimiento persistente es la segunda fuente de ingresos del sistema.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="ct-icon">📝</div>Mensajes de Reactivación por Sector</div>
+        <div class="feed">
+          <div class="fi"><div class="fi-ico">🏥</div><div class="fi-body"><div class="fi-title">Salud: Resolución 2654 + oferta sesión gratuita</div><div class="fi-sub">Efectividad: 41% · Mejor hora: martes 10am</div></div></div>
+          <div class="fi"><div class="fi-ico">🏦</div><div class="fi-body"><div class="fi-title">Financiero: CLOUD Act + cálculo TCO personalizado</div><div class="fi-sub">Efectividad: 38% · Mejor hora: lunes 9am</div></div></div>
+          <div class="fi"><div class="fi-ico">🏛️</div><div class="fi-body"><div class="fi-title">Gobierno: Soberanía de datos + Sovereign Zone</div><div class="fi-sub">Efectividad: 29% · Mejor hora: miércoles 11am</div></div></div>
+          <div class="fi"><div class="fi-ico">🛒</div><div class="fi-body"><div class="fi-title">Retail: Black Friday ahorro 87% + calculadora</div><div class="fi-sub">Efectividad: 33% · Mejor hora: jueves 2pm</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       PIPELINE
+  ════════════════════════════════════════════════ -->
+  <div class="page" id="page-pipeline">
+    <div class="page-header">
+      <div class="ph-tag">🎯 Pipeline Activo</div>
+      <div class="ph-title">Pipeline Completo — Todos los Deals Activos</div>
+      <div class="ph-sub">Ordenado por probabilidad de cierre · Actualizado en tiempo real</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-icon">💰</div><div class="kpi-val">$4.1M</div><div class="kpi-lbl">Pipeline Total</div><div class="kpi-delta up">↑ 23 deals</div></div>
+      <div class="kpi"><div class="kpi-icon">🔥</div><div class="kpi-val">$1.4M</div><div class="kpi-lbl">Alta Probabilidad</div><div class="kpi-delta up">&gt;80% certeza</div></div>
+      <div class="kpi"><div class="kpi-icon">📊</div><div class="kpi-val">$1.8M</div><div class="kpi-lbl">Media Probabilidad</div><div class="kpi-delta neu">50-80%</div></div>
+      <div class="kpi"><div class="kpi-icon">🌱</div><div class="kpi-val">$900K</div><div class="kpi-lbl">Baja Probabilidad</div><div class="kpi-delta neu">&lt;50%</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="ct-icon">🎯</div>Todos los Deals por Etapa</div>
+      <table class="tbl">
+        <thead><tr><th>Empresa</th><th>Sector</th><th>Servicio</th><th>Valor/Año</th><th>Etapa</th><th>Score Atlas</th><th>Prob.</th><th>Cierre Est.</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Banco Andino</strong></td><td>Financiero</td><td>Cloud Privada</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$420K</td><td><span class="badge bg">Demo confirmada</span></td><td style="font-family:monospace;font-weight:800;color:var(--g-dark)">89</td><td><span class="badge bg">81%</span></td><td>Abr 15</td></tr>
+          <tr><td><strong>Min. TIC México</strong></td><td>Gobierno</td><td>Sovereign Zone</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$650K</td><td><span class="badge bg">Demo confirmada</span></td><td style="font-family:monospace;font-weight:800;color:var(--g-dark)">91</td><td><span class="badge bg">83%</span></td><td>Abr 20</td></tr>
+          <tr><td><strong>TekHome Colombia</strong></td><td>Retail</td><td>Cloud Privada</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$180K</td><td><span class="badge go">Demo mañana</span></td><td style="font-family:monospace;font-weight:800;color:var(--g-dark)">94</td><td><span class="badge bg">87%</span></td><td>Abr 10</td></tr>
+          <tr><td><strong>Red IPS Norte</strong></td><td>Salud</td><td>Colocation Tier III</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$95K</td><td><span class="badge ba">Confirmar demo</span></td><td style="font-family:monospace;font-weight:800;color:#D97706">87</td><td><span class="badge ba">74%</span></td><td>May 01</td></tr>
+          <tr><td><strong>Logística Andina</strong></td><td>Logística</td><td>DRaaS Hot</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$140K</td><td><span class="badge bp">Demo lunes</span></td><td style="font-family:monospace;font-weight:800;color:#D97706">78</td><td><span class="badge ba">71%</span></td><td>May 05</td></tr>
+          <tr><td><strong>Almacenes Éxito</strong></td><td>Retail</td><td>Cloud Privada + DR</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$220K</td><td><span class="badge bp">Calificando</span></td><td style="font-family:monospace;font-weight:800;color:var(--p600)">72</td><td><span class="badge bp">58%</span></td><td>May 15</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       BASE 13,000
+  ════════════════════════════════════════════════ -->
+  <div class="page" id="page-base">
+    <div class="page-header">
+      <div class="ph-tag">📦 Base de Prospectos</div>
+      <div class="ph-title">Base de 13,000 Empresas — Estado General</div>
+      <div class="ph-sub">Clasificadas por score de propensión · Segmentadas por sector y urgencia</div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-icon">📦</div><div class="kpi-val">13,000</div><div class="kpi-lbl">Total Base</div><div class="kpi-delta neu">71% activa</div></div>
+      <div class="kpi"><div class="kpi-icon">🔴</div><div class="kpi-val">3,247</div><div class="kpi-lbl">Cat. A · Urgente</div><div class="kpi-delta dn">Score &gt;70</div></div>
+      <div class="kpi"><div class="kpi-icon">🟡</div><div class="kpi-val">5,891</div><div class="kpi-lbl">Cat. B · Nurturing</div><div class="kpi-delta neu">Score 40-70</div></div>
+      <div class="kpi"><div class="kpi-icon">🟢</div><div class="kpi-val">4,862</div><div class="kpi-lbl">Cat. C · Trimestral</div><div class="kpi-delta up">Score &lt;40</div></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-title"><div class="ct-icon">📊</div>Progreso de Contacto por Sector</div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">🏦 Financiero (1,840 emp.)</span><span class="pbar-val">84% contactado</span></div><div class="pbar"><div class="pbar-fill" style="width:84%"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">🏥 Salud (2,210 emp.)</span><span class="pbar-val">78% contactado</span></div><div class="pbar"><div class="pbar-fill" style="width:78%"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">🏛️ Gobierno (980 emp.)</span><span class="pbar-val">71% contactado</span></div><div class="pbar"><div class="pbar-fill" style="width:71%"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">🛒 Retail (3,100 emp.)</span><span class="pbar-val">65% contactado</span></div><div class="pbar"><div class="pbar-fill" style="width:65%"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">🚛 Logística / Otros (4,870)</span><span class="pbar-val">60% contactado</span></div><div class="pbar"><div class="pbar-fill" style="width:60%"></div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><div class="ct-icon">🔍</div>Disparadores Más Efectivos</div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">VMware contrato por vencer</span><span class="pbar-val">52% resp.</span></div><div class="pbar"><div class="pbar-fill green" style="width:52%"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">Licitación ganada SECOP II</span><span class="pbar-val">47% resp.</span></div><div class="pbar"><div class="pbar-fill green" style="width:47%"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">Nueva sede / expansión</span><span class="pbar-val">44% resp.</span></div><div class="pbar"><div class="pbar-fill green" style="width:44%"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">Vacante Cloud/DevOps LinkedIn</span><span class="pbar-val">38% resp.</span></div><div class="pbar"><div class="pbar-fill" style="width:38%"></div></div></div>
+        <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">Egress fees AWS &gt; $8K/mes</span><span class="pbar-val">41% resp.</span></div><div class="pbar"><div class="pbar-fill" style="width:41%"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ CONFIG ═══════ -->
+  <div class="page" id="page-config">
+    <div class="page-header">
+      <div class="ph-tag">⚙️ Configuración</div>
+      <div class="ph-title">Configuración del Sistema VALE</div>
+      <div class="ph-sub">Agentes · Flujos · Integraciones · Reglas de negocio</div>
+    </div>
+    <div class="alert alert-p"><div class="alert-icon">⚙️</div><div class="alert-body"><div class="alert-title">Sistema activo en producción</div><div class="alert-desc">Todos los agentes están operando. Para cambios en flujos o configuraciones, contactar al equipo técnico de VintizAI. Nicolás (WhatsApp) y Cindy (Voz) están configurados con los prompts versión 3.0 definitiva.</div></div></div>
+    <div class="g2">
+      <div class="card"><div class="card-title"><div class="ct-icon">🤖</div>Estado de Agentes</div><div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt"><strong>Nicolás Torres</strong> — WhatsApp Outbound · Prompt v3.0 activo</div><span class="comp-status badge bg">Activo</span></div><div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt"><strong>Cindy</strong> — Agente de Voz Inbound · Prompt v1.0 activo</div><span class="comp-status badge bg">Activo</span></div><div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt"><strong>Vera</strong> — Auditoría 100% · Tiempo real</div><span class="comp-status badge bg">Activo</span></div><div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt"><strong>Atlas</strong> — Inteligencia predictiva · Modelos actualizados</div><span class="comp-status badge bg">Activo</span></div></div>
+      <div class="card"><div class="card-title"><div class="ct-icon">🔗</div>Integraciones Activas</div><div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt">WhatsApp Business API · Número NEXUS verificado</div><span class="comp-status badge bg">Conectado</span></div><div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt">CRM (HubSpot / Salesforce) · Sync en tiempo real</div><span class="comp-status badge bg">Conectado</span></div><div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt">RUES Colombia · SECOP II · CompraNet México</div><span class="comp-status badge bg">Activo</span></div><div class="comp-row"><div class="comp-ico">⚠️</div><div class="comp-txt">Calendar API · Agendamiento automático demos</div><span class="comp-status badge ba">Configurar</span></div></div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ════ CHAT FLOTANTE ════════════════════════════════ -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()">
+  <span id="fabIcon">🤖</span>
+  <div class="chat-fab-pip" id="chatPip">3</div>
+</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="cp-header">
+    <div class="cp-av" id="cpAv">🤖</div>
+    <div class="cp-info">
+      <div class="cp-name" id="cpName">Asistente VALE</div>
+      <div class="cp-role" id="cpRole">Ejecución · Auditoría · Inteligencia</div>
+      <div class="cp-alive"><div class="cp-adot"></div>Respondiendo en tiempo real</div>
+    </div>
+  </div>
+
+  <div class="cp-frentes">
+    <button class="cp-frente-btn active" id="btn-f1" onclick="setFrente('exec')">⚡ Ejecución</button>
+    <button class="cp-frente-btn" id="btn-f2" onclick="setFrente('audit')">🔍 Auditoría</button>
+    <button class="cp-frente-btn" id="btn-f3" onclick="setFrente('intel')">🧠 Inteligencia</button>
+    <button class="cp-frente-btn" id="btn-f4" onclick="setFrente('followup')">🔁 Seguimiento</button>
+  </div>
+
+  <div class="cp-msgs" id="cpMsgs">
+    <div class="cmsg cmsg-ai">
+      <div class="cmsg-av">🤖</div>
+      <div><div class="cmsg-bubble">Hola. Soy el asistente inteligente de NEXUS VALE. Tengo acceso a toda la operación en tiempo real. Selecciona un frente arriba o pregúntame directamente. ¿Qué necesitas saber?</div><div class="cmsg-time">ahora</div></div>
+    </div>
+  </div>
+
+  <div class="cp-chips" id="cpChips">
+    <div class="chip" onclick="cpChip('¿Cuántas demos se agendaron hoy?')">Demos hoy</div>
+    <div class="chip" onclick="cpChip('¿Qué está haciendo Nicolás ahora?')">Nicolás ahora</div>
+    <div class="chip" onclick="cpChip('¿Hay alertas críticas?')">Alertas</div>
+    <div class="chip" onclick="cpChip('¿Cuánto voy a facturar el próximo mes?')">Proyección</div>
+    <div class="chip" onclick="cpChip('¿Qué clientes se pueden ir?')">Churn</div>
+  </div>
+
+  <div class="cp-input-row">
+    <input class="cp-input" id="cpInput" placeholder="Pregunta sobre cualquier frente..." onkeydown="if(event.key==='Enter')cpSend()">
+    <button class="cp-send" onclick="cpSend()">↑</button>
+  </div>
+</div>
+
+<script>
+// ════ CLOCK
+function ck(){document.getElementById('clock').textContent=new Date().toTimeString().slice(0,8)}
+ck();setInterval(ck,1000);
+
+// ════ PAGES
+const pageData={
+  exec:{title:'⚡ Frente 1 — Ejecución',sub:'Nicolás · Cindy · Pipeline en tiempo real'},
+  audit:{title:'🔍 Frente 2 — Auditoría',sub:'Vera · Sentimiento · Calidad · Cumplimiento normativo'},
+  intel:{title:'🧠 Frente 3 — Inteligencia',sub:'Atlas · Predicción · Churn · Flujo de caja'},
+  followup:{title:'🔁 Seguimiento 7 Días',sub:'Reactivación automática de prospectos sin respuesta'},
+  pipeline:{title:'🎯 Pipeline Activo',sub:'Todos los deals · Ordenado por probabilidad de cierre'},
+  base:{title:'📦 Base de 13,000',sub:'Clasificación · Disparadores · Progreso de contacto'},
+  config:{title:'⚙️ Configuración',sub:'Agentes · Integraciones · Estado del sistema'},
+  handoff:{title:'🤝 Handoff Ejecutivo',sub:'Traspaso automático al consultor · Briefing ya generado'},
+  prospecting:{title:'🔎 Prospección IA',sub:'LinkedIn · Lusha · RUES · SECOP · Búsqueda automática de leads'},
+};
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(el)el.classList.add('active');
+  const d=pageData[id]||{title:id,sub:''};
+  document.getElementById('tb-title').textContent=d.title;
+  document.getElementById('tb-sub').textContent=d.sub;
+}
+
+// ════ COUNTERS
+function aC(el,t,suf,dur){
+  const s=performance.now();
+  const u=n=>{
+    const p=Math.min((n-s)/dur,1);
+    const e=1-Math.pow(1-p,3);
+    el.textContent=Math.floor(e*t).toLocaleString()+(suf||'');
+    if(p<1)requestAnimationFrame(u);
+  };
+  requestAnimationFrame(u);
+}
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.querySelectorAll('[data-c]').forEach(el=>{
+      aC(el,+el.dataset.c,el.dataset.suf||'',1400);
+    });
+    document.getElementById('kpi-pipe').textContent='$1.4M';
+    // Barras
+    setTimeout(()=>{
+      ['s1','s2','s3','s4'].forEach((id,i)=>{
+        const w=['68%','21%','8%','3%'][i];
+        document.getElementById(id).style.width=w;
+      });
+      ['sec1','sec2','sec3','sec4','sec5'].forEach((id,i)=>{
+        document.getElementById(id).style.width=['68','72','55','45','40'][i]+'%';
+      });
+      ['rr1','rr2','rr3'].forEach((id,i)=>{
+        document.getElementById(id).style.width=['34','18','22'][i]+'%';
+      });
+    },400);
+  },300);
+});
+
+// ════ LIVE FEED
+const nicoPool=[
+  {i:'📤',t:'Clínica Medellín — Apertura enviada',s:'Licitación SGSSS detectada · Score 91/100'},
+  {i:'💬',t:'Grupo Bolívar — Conversación activa',s:'CLOUD Act + SFC · Tono positivo'},
+  {i:'✅',t:'Banco Popular — Demo Jueves 3pm',s:'Egress fees AWS $8K/mes confirmado'},
+  {i:'🔄',t:'Min. Salud CO — Seguimiento día 7',s:'Mensaje reactivación personalizado enviado'},
+  {i:'📤',t:'Logística Express — Apertura enviada',s:'VMware contrato vence en 60 días · Score 83'},
+  {i:'💬',t:'Hospital San Rafael — En conversación',s:'Resolución 2654 MinSalud · Interesado'},
+];
+const cindyPool=[
+  {i:'📞',t:'María González (IPS) — Llamada activa 1:48',s:'Salud · MinSalud · Score conversación: alto'},
+  {i:'✅',t:'Carlos Medina — Demo confirmada Viernes',s:'Retail · AWS → TCO comparativo enviado'},
+  {i:'⏰',t:'2do intento Jorge Hernández',s:'Sin respuesta · Reintento automático 10 min'},
+  {i:'🔁',t:'Patricia Ruiz — Transferida a especialista',s:'Solicitó arquitecto · Handoff con briefing completo'},
+  {i:'✅',t:'Sandra López — Calificada Score 92',s:'Hospital privado · Presupuesto activo confirmado'},
+];
+let ni=0,ci=0;
+function rotFeed(pool,id,idx){
+  const f=document.getElementById(id);
+  if(!f)return idx;
+  const items=f.querySelectorAll('.fi');
+  if(items.length){
+    items[items.length-1].remove();
+    const it=pool[idx%pool.length];idx++;
+    const d=document.createElement('div');
+    d.className='fi';
+    d.innerHTML=`<div class="fi-ico">${it.i}</div><div class="fi-body"><div class="fi-title">${it.t}</div><div class="fi-sub">${it.s}</div></div><div class="fi-time">ahora</div>`;
+    f.prepend(d);
+    f.querySelectorAll('.fi-time').forEach((t,k)=>{t.textContent=k===0?'ahora':k<3?`${k*5}m`:`${k*8}m`});
+  }
+  return idx;
+}
+setInterval(()=>{ni=rotFeed(nicoPool,'nico-feed',ni)},6500);
+setInterval(()=>{ci=rotFeed(cindyPool,'cindy-feed',ci)},8000);
+
+// ════ CHAT FLOTANTE
+let chatOpen=false;
+let currentFrente='exec';
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chatPanel').classList.toggle('open',chatOpen);
+  document.getElementById('chatFab').classList.toggle('open',chatOpen);
+  document.getElementById('fabIcon').textContent=chatOpen?'✕':'🤖';
+  document.getElementById('chatPip').style.display=chatOpen?'none':'flex';
+}
+function showChat(){
+  if(!chatOpen)toggleChat();
+}
+function setFrente(f){
+  currentFrente=f;
+  ['exec','audit','intel','followup'].forEach(x=>{
+    document.getElementById('btn-f'+['exec','audit','intel','followup'].indexOf(x)+1).classList.toggle('active',x===f);
+  });
+  const chips={
+    exec:['Demos agendadas hoy','¿Qué hace Nicolás?','¿Qué hace Cindy?','Pipeline semana','Base 13K'],
+    audit:['Listos para firmar','Alertas críticas','Cumplimiento legal','Score calidad','Causas frustración'],
+    intel:['Proyección mes','Cierres semana','Alertas churn','Mejor sector','Flujo de caja'],
+    followup:['Pendientes hoy','Tasa reactivación','Mensajes efectivos','Próximos seguimientos'],
+  };
+  const cc=document.getElementById('cpChips');
+  cc.innerHTML=(chips[f]||chips.exec).map(c=>`<div class="chip" onclick="cpChip('${c}')">${c}</div>`).join('');
+  const names={exec:'⚡ Asistente Ejecución',audit:'🔍 Vera — Auditoría',intel:'🧠 Atlas — Inteligencia',followup:'🔁 Gestor Seguimientos'};
+  document.getElementById('cpName').textContent=names[f]||'Asistente VALE';
+  const avs={exec:'⚡',audit:'🔍',intel:'🧠',followup:'🔁'};
+  document.getElementById('cpAv').textContent=avs[f]||'🤖';
+}
+
+// ════ KNOWLEDGE BASE CHAT
+const KB={
+  exec:{
+    'demos agendadas hoy':'Se agendaron 7 demos hoy. Más importantes: TekHome (martes 10am · $180K), Banco Andino (miércoles 2pm · $420K), Logística Andina (lunes próximo · $140K). Pipeline confirmado esta semana: $1.485M USD.',
+    'qué hace nicolás':'Nicolás acaba de enviar apertura a TekHome Colombia con el disparador de la nueva bodega en Medellín. Score del lead: 87/100. Hoy: 847 contactos · 36% tasa de respuesta · 4 demos agendadas.',
+    'qué hace cindy':'Cindy está en llamada activa con Ricardo Montoya de TekHome — 2:34 min. Tema: egress fees AWS. Tono: positivo. Respuesta a formularios en menos de 3 min: 91% de las llamadas de hoy.',
+    'pipeline semana':'Pipeline calificado esta semana: $1.485M USD en 7 demos. Desglose: Cloud Privada $890K · Colocation $380K · DR $215K. Probabilidad promedio de cierre: 82%.',
+    'base 13k':'Base al 71.2% contactada. Categoría A: 3,247 empresas. Categoría B: 5,891. Categoría C: 4,862. Tasa de respuesta WhatsApp verificado: 36%. Disparador más efectivo: VMware por vencer (52% responden).',
+  },
+  audit:{
+    'listos para firmar':'Vera detectó 36 leads con señales de cierre hoy. Frases clave: "cuándo empezamos", "quiero la propuesta", "hablar con el técnico". Acción urgente: el closer debe contactarlos en menos de 2 horas.',
+    'alertas críticas':'Dos alertas críticas activas. 1) Banco Central MX — frustración alta por precio. Recomienda: intervención senior con propuesta TCO gratuito. 2) IPS Norte — 3 leads con señal de cierre inmediato.',
+    'cumplimiento legal':'Cumplimiento general: 99.1%. Solo 2 conversaciones sin aviso Habeas Data inicial — ya corregidas. Sin promesas de precio sin respaldo: 100%. Encriptación activa. LGPD · Habeas Data · LFPDPPP al 100%.',
+    'score calidad':'Score promedio: 84/100 — sobre la meta de 80. Nicolás: 87/100. Cindy: 91/100. Las 5 conversaciones con score más bajo (&lt;60) están en revisión. Causa: manejo de objeciones técnicas complejas.',
+    'causas frustración':'Causa #1: precio percibido como alto sin contexto de TCO (8% conversaciones). Solución: dar el dato del egress fee ($54K/mes con 50TB en AWS) antes de hablar del costo de NEXUS. Vera recomienda ajustar el flujo.',
+  },
+  intel:{
+    'proyección mes':'Proyección próximos 30 días: $4.2M USD con 89% de certeza. Desglose: Cloud Privada $2.1M · Colocation $1.4M · DR $700K. Basado en 23 deals activos e historial de cierre del 18.4%.',
+    'cierres semana':'Top 3 esta semana: 1) TekHome — 94/100 · $180K · demo mañana. 2) Banco Andino — 89/100 · $420K · miércoles. 3) Ministerio TIC MX — 91/100 · $650K · viernes. Total alta probabilidad: $1.25M.',
+    'alertas churn':'3 clientes en riesgo. García Distribuciones: alto — 8 tickets/mes, consumo -35%. Transportes Llorente: medio — contrato vence 45 días. Servicios Andinos: medio — sin login 21 días. Intervenir esta semana.',
+    'mejor sector':'Financiero: mejor tasa de cierre (22%) · Pipeline $1.2M. Salud: decisión más rápida (21 días). Gobierno: ticket más alto ($650K promedio). Recomendación Atlas: reforzar financiero + salud esta semana.',
+    'flujo de caja':'Flujo Q1 proyectado: $8.4M USD. Renovaciones 90 días: $2.1M (94% probabilidad). Nuevos contratos próximo mes: $4.2M. ARR total crecimiento: +23% vs mismo período año anterior.',
+  },
+  followup:{
+    'pendientes hoy':'47 prospectos pendientes de reactivación. Los 2 más urgentes (8+ días sin respuesta): Hospital San Rafael (score 88) y Ministerio Salud CO (score 85). Mensajes programados para hoy 10am y 2pm.',
+    'tasa reactivación':'Tasa de respuesta a mensajes de reactivación día 7: 34%. De esos, 18% aceptan demo. Y 22% de esas demos cierran contrato. El 14% de los contratos del mes vienen de leads reactivados.',
+    'mensajes efectivos':'El mensaje más efectivo por sector: Salud — Resolución 2654 + sesión gratuita (41%). Financiero — CLOUD Act + TCO (38%). Retail — caso Black Friday ahorro 87% (33%). Gobierno — Sovereign Zone (29%).',
+    'próximos seguimientos':'Esta semana: Hospital San Rafael (hoy), Ministerio Salud (hoy), Almacenes 14 (mañana), Claro MX (mañana), IPS Centro Salud (jueves), Transportes Nacional (jueves). Total: 47 mensajes programados.',
+  },
+};
+
+function getKBResponse(msg){
+  const m=msg.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+  const kb=KB[currentFrente]||{};
+  // Búsqueda por palabras clave
+  for(const [key,val] of Object.entries(kb)){
+    const words=key.split(' ');
+    if(words.some(w=>w.length>3&&m.includes(w))){return val;}
+  }
+  // Buscar en todos los frentes
+  for(const [frente,entries] of Object.entries(KB)){
+    for(const [key,val] of Object.entries(entries)){
+      const words=key.split(' ');
+      if(words.filter(w=>w.length>3).some(w=>m.includes(w))){return val;}
+    }
+  }
+  // Fallback inteligente
+  const fb={
+    exec:`Tengo acceso a toda la ejecución. Hoy: 1,247 conversaciones · 847 contactados · 7 demos agendadas · $1.4M pipeline. Nicolás (WhatsApp) y Cindy (Voz) están activos ahora. ¿Qué detalle necesitas?`,
+    audit:`Vera está auditando 1,247 conversaciones hoy. Score promedio: 84/100. Cumplimiento: 99.1%. 36 leads listos para firmar requieren acción urgente. ¿Qué quieres revisar?`,
+    intel:`Atlas proyecta $4.2M para el próximo mes con 89% de certeza. 3 alertas de churn activas. Mejor sector esta semana: financiero (22% cierre). ¿Qué análisis necesitas?`,
+    followup:`47 prospectos pendientes de reactivación. Los 2 más urgentes: Hospital San Rafael y Ministerio Salud CO. Tasa histórica de respuesta: 34%. ¿Necesitas ver algo específico?`,
+  };
+  return fb[currentFrente]||`Tengo acceso a toda la operación de NEXUS VALE. Pipeline: $4.2M proyectado. Demos hoy: 7. Score auditoría: 84/100. Churn activo: 3 alertas. ¿Qué necesitas saber?`;
+}
+
+function appendMsg(role,txt){
+  const msgs=document.getElementById('cpMsgs');
+  const avs={exec:'⚡',audit:'🔍',intel:'🧠',followup:'🔁'};
+  const div=document.createElement('div');
+  div.className=`cmsg cmsg-${role}`;
+  const t=new Date().toTimeString().slice(0,5);
+  if(role==='ai'){
+    div.innerHTML=`<div class="cmsg-av">${avs[currentFrente]||'🤖'}</div><div><div class="cmsg-bubble">${txt}</div><div class="cmsg-time">${t}</div></div>`;
+  } else {
+    div.innerHTML=`<div><div class="cmsg-bubble">${txt}</div><div class="cmsg-time">${t}</div></div>`;
+  }
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+function showTyping(){
+  const msgs=document.getElementById('cpMsgs');
+  const d=document.createElement('div');
+  d.className='cmsg cmsg-ai';d.id='typingDot';
+  d.innerHTML='<div class="cmsg-av">💭</div><div><div class="typing-dots"><span></span><span></span><span></span></div></div>';
+  msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+}
+function hideTyping(){const t=document.getElementById('typingDot');if(t)t.remove()}
+
+function cpSend(){
+  const i=document.getElementById('cpInput');
+  const txt=i.value.trim();if(!txt)return;i.value='';
+  appendMsg('user',txt);showTyping();
+  setTimeout(()=>{hideTyping();appendMsg('ai',getKBResponse(txt))},800+Math.random()*500);
+}
+function cpChip(txt){
+  document.getElementById('cpInput').value=txt;cpSend();
+}
+
+// ════ CONVERSATION DATA ════
+const convData={
+  wa:{
+    tekHome:{name:'Ricardo Montoya',company:'TekHome Colombia S.A.S.',role:'CEO',sector:'Retail/E-commerce',canal:'WhatsApp · Nicolás Torres',score:94,dolor:'Optimización de costos de infraestructura y escalabilidad',presupuesto:'$180K USD/año',status:'Demo confirmada Mar 10am',
+      messages:[
+        {from:'agent',time:'09:14',text:'Hola Ricardo, Nicolás Torres de NEXUS DataCloud. Vi que TekHome acaba de abrir operación en Medellín. Con ese crecimiento en mente: ¿han revisado si la infraestructura actual está dimensionada para sostenerlo?'},
+        {from:'contact',time:'09:17',text:'Hola Nicolás. Llevamos tiempo en la nube y funciona, pero los costos han subido bastante.'},
+        {from:'agent',time:'09:18',text:'Es algo frecuente cuando las operaciones crecen. Para cargas estables hay modelos más eficientes. ¿Tienen calculado el costo total incluyendo todos los conceptos de facturación?'},
+        {from:'contact',time:'09:21',text:'No, solo miramos la factura principal.'},
+        {from:'agent',time:'09:22',text:'Hay conceptos que representan entre el 20-35% adicional sobre el costo visible. Además, para datos de clientes colombianos hay consideraciones de soberanía bajo la Ley 1581 que vale revisar con legal.'},
+        {from:'contact',time:'09:25',text:'No sabía eso. ¿Qué implicaciones tiene?'},
+        {from:'agent',time:'09:26',text:'Merece revisarse con números reales — no en un mensaje. Tenemos una sesión de 30 min con nuestro arquitecto, sin costo. Le preparamos un análisis específico. ¿Esta semana?'},
+        {from:'contact',time:'09:29',text:'Sí me interesa. ¿El martes?'},
+        {from:'agent',time:'09:30',text:'¿En la mañana o en la tarde?'},
+        {from:'contact',time:'09:31',text:'A las 10am.'},
+        {from:'agent',time:'09:31',text:'Perfecto. Martes 10am. Le llega la confirmación ahora mismo.'},
+        {from:'system',time:'09:32',text:'✅ Demo agendada automáticamente · Confirmación enviada · Briefing generado para ejecutivo'}
+      ],
+      vera:{sentiment:'Positivo alto — receptivo desde el inicio',score:91,compliance:'✅ Habeas Data mencionado',objections:'Preocupación por costos → redirected a análisis TCO',signal:'"Sí me interesa" — señal de avance clara',recommendation:'Lead listo para demo. Ejecutivo lleva análisis comparativo detallado para el martes.'}
+    },
+    bancoAndino:{name:'Jorge Medina',company:'Banco Andino S.A.',role:'CFO',sector:'Financiero/Banca',canal:'WhatsApp · Nicolás Torres',score:89,dolor:'Cumplimiento regulatorio SFC 010 · Soberanía de datos',presupuesto:'$420K USD/año',status:'Demo agendada Mié 2pm',
+      messages:[
+        {from:'agent',time:'10:02',text:'Hola Jorge, Nicolás Torres de NEXUS DataCloud. ¿Han evaluado el cumplimiento de la Circular SFC 010 en su arquitectura de datos actual?'},
+        {from:'contact',time:'10:08',text:'Ese tema lo maneja tecnología. ¿De qué se trata?'},
+        {from:'agent',time:'10:09',text:'La SFC 010 establece lineamientos sobre dónde deben residir los datos de entidades vigiladas. Dependiendo de su arquitectura puede haber aspectos que requieran revisión. ¿Tienen diagnóstico reciente?'},
+        {from:'contact',time:'10:14',text:'No. Eso me preocupa, podríamos estar expuestos sin saberlo.'},
+        {from:'agent',time:'10:15',text:'Es más común de lo que parece. Lo importante es identificarlo temprano. Podemos preparar un diagnóstico específico — 30 min con nuestro arquitecto, sin costo. ¿Le funciona?'},
+        {from:'contact',time:'10:18',text:'¿El miércoles en la tarde?'},
+        {from:'agent',time:'10:19',text:'Perfecto. Miércoles 2pm. Le llega la confirmación.'},
+        {from:'system',time:'10:19',text:'✅ Demo agendada · Mié 2pm · Briefing generado automáticamente → Carlos Mendoza'}
+      ],
+      vera:{sentiment:'Preocupación regulatoria genuina',score:88,compliance:'✅ Habeas Data OK',objections:'CFO no conocía el detalle — información nueva',signal:'Expresó preocupación real: "podríamos estar expuestos"',recommendation:'CFO decide. Ejecutivo lleva diagnóstico SFC y propuesta de arquitectura.'}
+    },
+    clinicaRosa:{name:'Pedro Vargas',company:'Clínica Santa Rosa',role:'CFO',sector:'Salud/IPS',canal:'WhatsApp · Nicolás Torres',score:82,dolor:'Infraestructura certificada · Res. 2654 MinSalud',presupuesto:'$95K USD/año',status:'Pendiente confirmación gerente',
+      messages:[
+        {from:'agent',time:'11:30',text:'Hola Pedro, Nicolás Torres de NEXUS DataCloud. ¿Han revisado los requerimientos de la Res. 2654 del MinSalud en cuanto a continuidad operativa?'},
+        {from:'contact',time:'11:45',text:'Tenemos servidor propio en la clínica. No sé si cumple todo eso.'},
+        {from:'agent',time:'11:46',text:'La Res. 2654 requiere disponibilidad verificable para sistemas críticos. Sin certificación puede haber riesgo en visitas de habilitación. ¿Tienen plan de continuidad documentado?'},
+        {from:'contact',time:'11:52',text:'No tenemos eso documentado. Eso me preocupa.'},
+        {from:'agent',time:'11:53',text:'Lo revisamos juntos. 30 min con arquitecto especializado en salud, sin costo. ¿Esta semana?'},
+        {from:'contact',time:'12:01',text:'Necesito consultarlo con el gerente primero.'},
+        {from:'agent',time:'12:02',text:'Claro. Podemos incluir al gerente en la sesión. ¿Cuándo puede confirmarlo?'}
+      ],
+      vera:{sentiment:'Interesado — proceso interno pendiente',score:78,compliance:'✅ Habeas Data OK',objections:'Aprobación gerente — normal en salud',signal:'Dolor de cumplimiento identificado',recommendation:'Seguimiento 48h. Ofrecer incluir al gerente en la sesión técnica.'}
+    },
+    minTic:{name:'Rosa Jiménez',company:'Ministerio TIC México',role:'CTO',sector:'Gobierno',canal:'WhatsApp · Nicolás Torres',score:91,dolor:'Infraestructura soberana · Datos bajo legislación mexicana',presupuesto:'$650K USD/año',status:'Demo agendada Vie 9am',
+      messages:[
+        {from:'agent',time:'14:00',text:'Hola Rosa, Nicolás Torres de NEXUS DataCloud. Trabajamos con entidades de gobierno en México y Colombia en infraestructura soberana. ¿Han revisado el modelo de soberanía de datos de su arquitectura actual?'},
+        {from:'contact',time:'14:15',text:'Es tema en nuestra agenda. Hay cuestionamientos internos sobre la jurisdicción de los datos.'},
+        {from:'agent',time:'14:16',text:'La jurisdicción de datos gubernamentales tiene implicaciones legales y de política pública. Podemos preparar un análisis específico para el Ministerio. ¿Esta semana?'},
+        {from:'contact',time:'14:20',text:'El viernes a las 9am.'},
+        {from:'system',time:'14:20',text:'✅ Demo agendada · Vie 9am · Briefing generado automáticamente'}
+      ],
+      vera:{sentiment:'Muy receptiva — problema identificado internamente',score:91,compliance:'✅ Habeas Data OK',objections:'Cuestionamientos internos activos',signal:'"Está en nuestra agenda" — interés previo confirmado',recommendation:'CTO tomadora de decisiones. Propuesta Sovereign Zone para gobierno mexicano.'}
+    },
+    logAndina:{name:'Camilo Ortiz',company:'Logística Andina S.A.',role:'Gerente IT',sector:'Logística',canal:'WhatsApp · Nicolás Torres',score:78,dolor:'Modernización plataforma · Continuidad operativa',presupuesto:'$140K USD/año',status:'Demo agendada Lun próx.',
+      messages:[
+        {from:'agent',time:'15:30',text:'Hola Camilo, Nicolás Torres de NEXUS DataCloud. Vi que Logística Andina está evaluando opciones tecnológicas. ¿Están en proceso activo o proyectado?'},
+        {from:'contact',time:'15:45',text:'Sí, tenemos plataforma que creció orgánicamente. Hay temas de continuidad que preocupan.'},
+        {from:'agent',time:'15:46',text:'En logística la continuidad es crítica. ¿Han evaluado opciones de infraestructura certificada?'},
+        {from:'contact',time:'15:52',text:'Estamos más en diagnóstico todavía.'},
+        {from:'agent',time:'15:53',text:'Entonces es el momento ideal. Le ayudamos a estructurar el diagnóstico. 30 min sin costo. ¿La semana próxima?'},
+        {from:'contact',time:'16:00',text:'El lunes.'},
+        {from:'system',time:'16:00',text:'✅ Demo agendada · Lun próx. · Briefing generado'}
+      ],
+      vera:{sentiment:'Receptivo — fase de diagnóstico',score:76,compliance:'✅ Habeas Data OK',objections:'Ninguna activa',signal:'Confirmó problema de continuidad operativa',recommendation:'Orientar al diagnóstico — aún no propuesta comercial.'}
+    }
+  },
+  call:{
+    ricardoTekHome:{name:'Ricardo Montoya',company:'TekHome Colombia S.A.S.',role:'CEO',sector:'Retail',canal:'Llamada de voz · Cindy',score:94,dolor:'Costos en crecimiento · Escalabilidad',presupuesto:'$180K USD/año',status:'Demo confirmada Mar 10am',
+      messages:[
+        {from:'agent',time:'14:22',text:'Cindy: Hola Ricardo. Soy Cindy de NEXUS DataCloud. Vi que completó nuestro formulario. ¿Tiene 2 minutos?'},
+        {from:'contact',time:'14:22',text:'Ricardo: Sí, claro.'},
+        {from:'agent',time:'14:23',text:'Cindy: ¿Actualmente tienen todo en nube, algo propio, o esquema mixto?'},
+        {from:'contact',time:'14:23',text:'Ricardo: En nube pública, unos 3 años.'},
+        {from:'agent',time:'14:24',text:'Cindy: ¿Han revisado si la estructura de costos es la más eficiente para su nivel de uso? Con cargas estables hay oportunidades de optimización.'},
+        {from:'contact',time:'14:25',text:'Ricardo: Los costos han subido bastante y no hemos analizado alternativas.'},
+        {from:'agent',time:'14:26',text:'Cindy: Eso es exactamente lo que revisamos — análisis comparativo con sus datos reales. Sin costo, sin compromiso. ¿Esta semana?'},
+        {from:'contact',time:'14:27',text:'Ricardo: Martes 10am.'},
+        {from:'agent',time:'14:28',text:'Cindy: Perfecto. Le llega la confirmación al correo.'},
+        {from:'system',time:'14:28',text:'📞 Llamada: 6m 12s · ✅ Demo confirmada · Briefing generado automáticamente'}
+      ],
+      vera:{sentiment:'Muy positivo — abierto desde inicio',score:94,compliance:'✅ Grabación informada · Habeas Data OK',objections:'Ninguna — interés genuino en optimización',signal:'Mencionó costos elevados → necesidad real confirmada',recommendation:'Ejecutivo lleva análisis comparativo para el martes.'}
+    },
+    anaPerez:{name:'Ana Pérez',company:'Red IPS Norte',role:'Directora de TI',sector:'Salud',canal:'Llamada de voz · Cindy',score:87,dolor:'Continuidad operativa · Res. 2654 MinSalud',presupuesto:'$95K USD/año',status:'Demo agendada Vie 11am',
+      messages:[
+        {from:'agent',time:'09:05',text:'Cindy: Hola Ana. Soy Cindy de NEXUS DataCloud. ¿Tiene 2 minutos?'},
+        {from:'contact',time:'09:05',text:'Ana: Sí.'},
+        {from:'agent',time:'09:06',text:'Cindy: ¿Han revisado el cumplimiento de la Res. 2654 del MinSalud en cuanto a disponibilidad de sistemas críticos?'},
+        {from:'contact',time:'09:08',text:'Ana: Nos preocupa. Tenemos infraestructura en nube pero no sabemos si cumple todo.'},
+        {from:'agent',time:'09:09',text:'Cindy: ¿Han tenido visita de habilitación reciente?'},
+        {from:'contact',time:'09:11',text:'Ana: Tenemos una el próximo trimestre y eso nos tiene preocupados.'},
+        {from:'agent',time:'09:12',text:'Cindy: Entonces es el momento perfecto para un diagnóstico. 30 min con nuestro arquitecto en salud. Sin costo. ¿El viernes?'},
+        {from:'contact',time:'09:14',text:'Ana: Sí, viernes 11am.'},
+        {from:'system',time:'09:14',text:'📞 Llamada: 9m 22s · ✅ Demo Vie 11am · Briefing generado'}
+      ],
+      vera:{sentiment:'Muy receptiva — urgencia real',score:87,compliance:'✅ Grabación informada · Habeas Data OK',objections:'Ninguna — urgencia por visita habilitación',signal:'Visita habilitación próximo trimestre = urgencia real',recommendation:'Llevar checklist Res. 2654 y caso de estudio IPS Colombia.'}
+    },
+    luisH:{name:'Luis Herrera',company:'Comercial Herrera & Cia.',role:'Gerente General',sector:'Comercial',canal:'Llamada de voz · Cindy',score:65,dolor:'Sin definir — primer contacto no completado',presupuesto:'Por determinar',status:'2do intento en 10 min',
+      messages:[
+        {from:'agent',time:'10:00',text:'Cindy: Hola Luis, buenos días. Soy Cindy de NEXUS DataCloud. ¿Tiene un momento?'},
+        {from:'system',time:'10:00',text:'📞 Sin respuesta · Reintento automático en 10 minutos · Si no contesta: WhatsApp de seguimiento al día siguiente'}
+      ],
+      vera:{sentiment:'Sin datos suficientes',score:55,compliance:'N/A',objections:'Sin información',signal:'Llenó formulario = interés inicial confirmado',recommendation:'2do intento automático. Si no contesta, WhatsApp de seguimiento.'}
+    },
+    grupoE:{name:'Valentina Ríos',company:'Grupo Éxito Digital',role:'Directora de Tecnología',sector:'Retail',canal:'Llamada de voz · Cindy',score:88,dolor:'Arquitectura cloud híbrida · Alta disponibilidad',presupuesto:'$280K USD/año',status:'Transferida a especialista',
+      messages:[
+        {from:'agent',time:'11:30',text:'Cindy: Hola Valentina. Soy Cindy de NEXUS DataCloud. ¿Tiene 2 minutos?'},
+        {from:'contact',time:'11:30',text:'Valentina: Sí. Quería preguntar por arquitecturas híbridas con alta disponibilidad.'},
+        {from:'agent',time:'11:31',text:'Cindy: Es nuestra especialidad. ¿Prefiere hablar directamente con nuestro arquitecto de soluciones?'},
+        {from:'contact',time:'11:32',text:'Valentina: Sí, preferiría alguien más técnico.'},
+        {from:'agent',time:'11:33',text:'Cindy: Por supuesto. Le transfiero con Miguel Torres, arquitecto senior.'},
+        {from:'system',time:'11:33',text:'🤖 Briefing enviado automáticamente a Miguel Torres · Contexto completo de la conversación · Sin intervención manual'}
+      ],
+      vera:{sentiment:'Muy técnica — necesita interlocutor especializado',score:88,compliance:'✅ Grabación informada · Habeas Data OK',objections:'Ninguna — solicitó perfil técnico',signal:'Preguntó arquitectura específica = intención clara',recommendation:'Miguel Torres atiende con propuesta de arquitectura híbrida. Lead de alto valor.'}
+    }
+  }
+};
+
+let currentConv=null;
+
+function openConv(canal,id){
+  const d=(convData[canal]||{})[id];
+  if(!d){console.warn('Conv no encontrada:',canal,id);return;}
+  currentConv={canal,id,data:d};
+  document.getElementById('mName').textContent=d.name+' — '+d.company;
+  document.getElementById('mMeta').innerHTML='<span>'+d.role+'</span> · <span style="color:var(--p600);font-weight:600">'+d.canal+'</span> · <span class="badge '+(d.score>=85?'bg':'ba')+'">'+d.score+'/100</span> · <span style="font-weight:600;color:var(--g-dark)">'+d.status+'</span>';
+  const av=document.getElementById('mAv');
+  av.className='modal-av '+(canal==='wa'?'modal-av-wa':'modal-av-call');
+  av.textContent=canal==='wa'?'💬':'📞';
+  document.getElementById('mBtnCall').style.display=canal==='wa'?'flex':'none';
+  document.querySelectorAll('.modal-tab').forEach((t,i)=>t.classList.toggle('active',i===0));
+  renderModalTab('conv');
+  document.getElementById('convModal').classList.add('open');
+}
+
+function closeConv(){document.getElementById('convModal').classList.remove('open');currentConv=null;}
+
+function switchTab(tab,el){
+  document.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderModalTab(tab);
+}
+
+function renderModalTab(tab){
+  const body=document.getElementById('mBody');
+  if(!currentConv)return;
+  const d=currentConv.data;
+  if(tab==='conv'){
+    let html='<div class="conv-wrap">';
+    (d.messages||[]).forEach(m=>{
+      if(m.from==='system'){html+='<div class="conv-system">'+m.text+'</div>';}
+      else{const out=m.from==='agent';html+='<div class="conv-msg '+(out?'conv-msg-out':'conv-msg-in')+'"><div><div class="conv-meta">'+(out?'Agente IA (Nicolás/Cindy)':'Prospecto')+' · '+(m.time||'')+'</div><div class="conv-bubble">'+m.text+'</div></div></div>';}
+    });
+    html+='</div>';
+    body.innerHTML=html;
+    setTimeout(()=>{body.scrollTop=body.scrollHeight},60);
+  }else if(tab==='brief'){
+    body.innerHTML='<p style="font-size:11.5px;color:var(--txt4);margin-bottom:12px">Briefing generado automáticamente y enviado al ejecutivo comercial.</p><div class="brief-grid"><div class="brief-item"><div class="brief-item-label">Contacto</div><div class="brief-item-val">'+d.name+' · '+d.role+'</div></div><div class="brief-item"><div class="brief-item-label">Empresa</div><div class="brief-item-val">'+d.company+'</div></div><div class="brief-item"><div class="brief-item-label">Sector</div><div class="brief-item-val">'+d.sector+'</div></div><div class="brief-item"><div class="brief-item-label">Score Atlas</div><div class="brief-item-val" style="color:var(--p600)">'+d.score+'/100</div></div></div><div class="bsec"><div class="bsec-lbl">🎯 Necesidad identificada</div><div class="bsec-val">'+d.dolor+'</div></div><div class="bsec"><div class="bsec-lbl">💰 Presupuesto estimado</div><div class="bsec-val" style="font-weight:800;color:var(--p700);font-size:17px">'+d.presupuesto+'</div></div><div class="bsec"><div class="bsec-lbl">📅 Estado</div><div class="bsec-val">'+d.status+'</div></div><div style="background:linear-gradient(135deg,var(--p50),var(--gb));border:1.5px solid var(--p150);border-radius:var(--rad2);padding:14px 16px;margin-top:8px"><div style="font-size:12px;font-weight:700;color:var(--p700);margin-bottom:8px">🤖 Proceso Automatizado de Handoff</div><div style="font-size:11.5px;color:var(--txt2);display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;gap:8px"><div style="width:20px;height:20px;border-radius:50%;background:var(--p500);color:#fff;font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>El agente detecta señal de avance en la conversación</div><div style="display:flex;align-items:center;gap:8px"><div style="width:20px;height:20px;border-radius:50%;background:var(--p500);color:#fff;font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>Atlas genera este briefing automáticamente en tiempo real</div><div style="display:flex;align-items:center;gap:8px"><div style="width:20px;height:20px;border-radius:50%;background:var(--p500);color:#fff;font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>El ejecutivo asignado recibe notificación con contexto completo</div><div style="display:flex;align-items:center;gap:8px"><div style="width:20px;height:20px;border-radius:50%;background:var(--p500);color:#fff;font-size:9.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div>El ejecutivo entra a cerrar — sin preguntar en qué quedaron</div></div></div>';
+  }else if(tab==='vera'){
+    const v=d.vera||{};
+    body.innerHTML='<div class="brief-grid"><div class="brief-item"><div class="brief-item-label">Sentimiento</div><div class="brief-item-val">'+(v.sentiment||'-')+'</div></div><div class="brief-item"><div class="brief-item-label">Score Vera</div><div class="brief-item-val" style="color:var(--p600)">'+(v.score||'-')+'/100</div></div></div><div class="bsec"><div class="bsec-lbl">✅ Cumplimiento</div><div class="bsec-val">'+(v.compliance||'-')+'</div></div><div class="bsec"><div class="bsec-lbl">💬 Observaciones</div><div class="bsec-val">'+(v.objections||'-')+'</div></div><div class="bsec"><div class="bsec-lbl">🔥 Señal detectada</div><div class="bsec-val" style="font-weight:700;color:var(--g-dark)">'+(v.signal||'-')+'</div></div><div class="bsec"><div class="bsec-lbl">📋 Recomendación</div><div class="bsec-val" style="background:var(--p25);padding:11px;border-radius:9px;border:1px solid var(--p100)">'+(v.recommendation||'-')+'</div></div>';
+  }
+}
+
+function escalateToCall(){closeConv();alert('📞 Escalación automática iniciada\n\nCindy llamará al prospecto en los próximos 3 minutos con el contexto completo de WhatsApp. Sin intervención manual.');}
+function escalateToHuman(){closeConv();alert('🤖 Briefing enviado automáticamente\n\nEl ejecutivo recibió:\n• Historial completo\n• Necesidad identificada\n• Presupuesto estimado\n• Argumento recomendado\n\nEntra directamente a cerrar. Sin trabajo manual.');}
+
+function closeConv(){document.getElementById('convModal').classList.remove('open');currentConv=null;}
+
+function switchTab(tab,el){
+  currentTab=tab;
+  document.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderConvTab(tab);
+}
+
+function renderConvTab(tab){
+  const body=document.getElementById('mBody');
+  if(!currentConv)return;
+  if(tab==='conv'){
+    let h='<div class="conv-wrap">';
+    currentConv.messages.forEach(m=>{
+      if(m.from==='system'){
+        h+=`<div class="conv-system">${m.text}</div>`;
+      } else {
+        const out=m.from==='agent';
+        h+=`<div class="conv-msg ${out?'conv-msg-out':'conv-msg-in'}"><div><div class="conv-meta">${out?'Nicolás / Cindy · IA':'Prospecto'} · ${m.time}</div><div class="conv-bubble">${m.text}</div></div></div>`;
+      }
+    });
+    h+='</div>';
+    body.innerHTML=h;body.scrollTop=body.scrollHeight;
+  } else if(tab==='brief'){
+    body.innerHTML=`
+      <div style="margin-bottom:8px;font-size:12px;color:var(--txt4);font-weight:500">Briefing automático para el ejecutivo comercial — generado al momento del handoff.</div>
+      <div class="brief-grid">
+        <div class="brief-item"><div class="brief-item-label">Contacto</div><div class="brief-item-val">${currentConv.name} · ${currentConv.role}</div></div>
+        <div class="brief-item"><div class="brief-item-label">Empresa</div><div class="brief-item-val">${currentConv.company}</div></div>
+        <div class="brief-item"><div class="brief-item-label">Sector</div><div class="brief-item-val">${currentConv.sector}</div></div>
+        <div class="brief-item"><div class="brief-item-label">Score Atlas</div><div class="brief-item-val" style="color:var(--p600)">${currentConv.score}/100</div></div>
+      </div>
+      <div class="brief-section"><div class="brief-label">🎯 Dolor identificado</div><div class="brief-val">${currentConv.dolor}</div></div>
+      <div class="brief-section"><div class="brief-label">💰 Presupuesto estimado</div><div class="brief-val" style="font-weight:800;color:var(--p700);font-size:17px">${currentConv.presupuesto}</div></div>
+      <div class="brief-section"><div class="brief-label">📅 Estado actual</div><div class="brief-val">${currentConv.status}</div></div>
+      <div class="brief-section"><div class="brief-label">💡 Argumento recomendado</div><div class="brief-val" style="background:var(--p10);padding:12px;border-radius:10px;border:1px solid var(--p100)">Abrir confirmando el dolor ya validado: <strong>${currentConv.dolor}</strong>. No vender — presentar la solución específica. El prospecto ya sabe que hay un problema.</div></div>
+      <div class="alert alert-g"><div class="alert-icon">✅</div><div class="alert-body"><div class="alert-title">El ejecutivo llega sabiendo todo</div><div class="alert-desc">No pregunta "¿en qué quedaron?". El agente calificó, identificó el dolor y manejó objeciones. El ejecutivo solo cierra.</div></div></div>`;
+  } else if(tab==='vera'){
+    const v=currentConv.vera;
+    body.innerHTML=`
+      <div class="brief-grid">
+        <div class="brief-item"><div class="brief-item-label">Sentimiento</div><div class="brief-item-val">${v.sentiment}</div></div>
+        <div class="brief-item"><div class="brief-item-label">Score Vera</div><div class="brief-item-val" style="color:var(--p600)">${v.score}/100</div></div>
+      </div>
+      <div class="brief-section"><div class="brief-label">✅ Cumplimiento normativo</div><div class="brief-val">${v.compliance}</div></div>
+      <div class="brief-section"><div class="brief-label">💬 Objeciones detectadas</div><div class="brief-val">${v.objections}</div></div>
+      <div class="brief-section"><div class="brief-label">🔥 Señal de compra</div><div class="brief-val" style="font-weight:700;color:var(--g-dark)">${v.signal}</div></div>
+      <div class="brief-section"><div class="brief-label">📋 Recomendación de Vera</div><div class="brief-val" style="background:var(--p10);padding:12px;border-radius:10px;border:1px solid var(--p100)">${v.recommendation}</div></div>`;
+  }
+}
+
+function escalateToCall(){closeConv();alert('📞 Escalando a llamada con Cindy...\n\nCindy llamará en los próximos 3 minutos con el contexto completo de la conversación de WhatsApp.');}
+function escalateToHuman(){closeConv();alert('🤖 Briefing generado automáticamente.\n\nEl sistema envió al ejecutivo asignado:\n• Historial completo de la conversación\n• Necesidad identificada por el agente\n• Presupuesto estimado\n• Argumento de apertura recomendado\n• Score del lead\n\nEl ejecutivo entra directamente a cerrar. Sin trabajo manual.');}
+
+document.getElementById('convModal').addEventListener('click',function(e){if(e.target===this)closeConv();});
+
+// Fix showPage to handle new pages
+function showPage(id,el){
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.display='none';});
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg){pg.style.display='block';pg.classList.add('active');}
+  if(el)el.classList.add('active');
+  const d=pageData[id]||{title:id,sub:''};
+  document.getElementById('tb-title').textContent=d.title;
+  document.getElementById('tb-sub').textContent=d.sub;
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.page').forEach(p=>{
+    if(!p.classList.contains('active'))p.style.display='none';
+    else p.style.display='block';
+  });
+});
+
+</script>
+
+<!-- ════ CONVERSATION MODAL ═══════════════════════ -->
+<div class="modal-overlay" id="convModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-av" id="mAv">💬</div>
+      <div class="modal-head-info">
+        <div class="modal-head-name" id="mName">Nombre del contacto</div>
+        <div class="modal-head-meta" id="mMeta">Empresa · Sector · Canal</div>
+      </div>
+      <div class="modal-head-actions">
+        <button class="mh-btn mh-btn-call" id="mBtnCall" onclick="escalateToCall()">📞 Escalar a llamada</button>
+        <button class="mh-btn mh-btn-human" onclick="escalateToHuman()">🤖 Enviar briefing al ejecutivo</button>
+        <button class="mh-btn mh-btn-close" onclick="closeConv()">✕</button>
+      </div>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('conv',this)">💬 Conversación</button>
+      <button class="modal-tab" onclick="switchTab('brief',this)">📋 Briefing Ejecutivo</button>
+      <button class="modal-tab" onclick="switchTab('vera',this)">🔍 Análisis Vera</button>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<!-- ════ HANDOFF PAGE ════════════════════════════════ -->
+<div class="page" id="page-handoff" style="display:none">
+  <div class="page-header">
+    <div class="ph-tag">🤝 Handoff Ejecutivo</div>
+    <div class="ph-title">Leads Calientes — Pasados a Consultor Humano</div>
+    <div class="ph-sub">El agente calificó y calentó. El ejecutivo entra a cerrar. Sin preguntar "¿en qué quedaron?" — el briefing ya está listo.</div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-icon">🔥</div><div class="kpi-val">12</div><div class="kpi-lbl">Pendientes de Contacto</div><div class="kpi-delta dn">Acción hoy</div></div>
+    <div class="kpi"><div class="kpi-icon">✅</div><div class="kpi-val">34</div><div class="kpi-lbl">Handoffs Este Mes</div><div class="kpi-delta up">↑ +22% vs mes ant.</div></div>
+    <div class="kpi"><div class="kpi-icon">🎯</div><div class="kpi-val">68%</div><div class="kpi-lbl">Tasa Conversión Demo</div><div class="kpi-delta up">↑ De handoff a demo</div></div>
+    <div class="kpi"><div class="kpi-icon">💰</div><div class="kpi-val">$2.8M</div><div class="kpi-lbl">Pipeline desde Handoff</div><div class="kpi-delta up">↑ Mes actual</div></div>
+  </div>
+
+  <div class="alert alert-p" style="margin-bottom:16px">
+    <div class="alert-icon">💡</div>
+    <div class="alert-body">
+      <div class="alert-title">¿Cómo funciona el handoff?</div>
+      <div class="alert-desc">Nicolás o Cindy detectan señal de cierre → el sistema genera automáticamente el briefing completo → notifica al ejecutivo comercial con toda la información → el ejecutivo entra sabiendo: empresa, dolor, proveedor actual, presupuesto, objeciones y argumento recomendado.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title"><div class="ct-icon">🔥</div>Leads Calientes — Pendientes de Contacto por Ejecutivo</div>
+    <table class="tbl">
+      <thead><tr><th>Empresa</th><th>Contacto</th><th>Canal origen</th><th>Dolor identificado</th><th>Presupuesto est.</th><th>Score</th><th>Tiempo esperando</th><th>Asignado a</th><th>Acción</th></tr></thead>
+      <tbody>
+        <tr onclick="openConv('wa','bancoAndino')" style="cursor:pointer">
+          <td><strong>Banco Andino</strong></td><td>Jorge Medina · CFO</td><td><span class="badge bp">💬 WhatsApp</span></td><td>CLOUD Act + SFC 010</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$420K/año</td><td style="font-family:monospace;font-weight:800;color:var(--g-dark)">89</td><td style="color:var(--r-dark);font-weight:700">42 min</td><td>Carlos M.</td><td><button class="btn-sm">Ver briefing</button></td>
+        </tr>
+        <tr onclick="openConv('call','ricardoTekHome')" style="cursor:pointer">
+          <td><strong>TekHome Colombia</strong></td><td>Ricardo Montoya · CEO</td><td><span class="badge bg">📞 Llamada</span></td><td>Egress fees AWS $12K/mes</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$180K/año</td><td style="font-family:monospace;font-weight:800;color:var(--g-dark)">94</td><td style="color:var(--r-dark);font-weight:700">18 min</td><td>Ana R.</td><td><button class="btn-sm">Ver briefing</button></td>
+        </tr>
+        <tr onclick="openConv('call','anaPerez')" style="cursor:pointer">
+          <td><strong>IPS Norte</strong></td><td>Ana Pérez · Dir. TI</td><td><span class="badge bg">📞 Llamada</span></td><td>Res. 2654 MinSalud + DR</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$95K/año</td><td style="font-family:monospace;font-weight:800;color:var(--g-dark)">87</td><td style="color:var(--a-dark);font-weight:700">1h 12min</td><td>Miguel T.</td><td><button class="btn-sm">Ver briefing</button></td>
+        </tr>
+        <tr onclick="openConv('wa','clinicaRosa')" style="cursor:pointer">
+          <td><strong>Clínica Santa Rosa</strong></td><td>Pedro Vargas · CFO</td><td><span class="badge bp">💬 WhatsApp</span></td><td>DC local sin Tier III</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$95K/año</td><td style="font-family:monospace;font-weight:800;color:#D97706">82</td><td style="color:var(--a-dark);font-weight:700">2h 05min</td><td>Carlos M.</td><td><button class="btn-sm">Ver briefing</button></td>
+        </tr>
+        <tr>
+          <td><strong>Min. TIC México</strong></td><td>Rosa Jiménez · CTO</td><td><span class="badge bp">💬 WhatsApp</span></td><td>Soberanía datos + Azure</td><td style="font-family:monospace;font-weight:700;color:var(--p700)">$650K/año</td><td style="font-family:monospace;font-weight:800;color:var(--g-dark)">91</td><td style="color:var(--a-dark);font-weight:700">3h 20min</td><td>Roberto V.</td><td><button class="btn-sm">Ver briefing</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title"><div class="ct-icon">📊</div>Handoffs por Canal de Origen</div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">💬 WhatsApp → Ejecutivo</span><span class="pbar-val">58% del total</span></div><div class="pbar"><div class="pbar-fill" style="width:58%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">📞 Llamada → Ejecutivo</span><span class="pbar-val">32% del total</span></div><div class="pbar"><div class="pbar-fill" style="width:32%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">💬 WhatsApp → Llamada → Ejecutivo</span><span class="pbar-val">10% del total</span></div><div class="pbar"><div class="pbar-fill" style="width:10%"></div></div></div>
+      <div style="margin-top:14px;padding:10px 12px;background:var(--p10);border-radius:var(--rad);border:1px solid var(--p75)">
+        <div style="font-size:11px;font-weight:700;color:var(--p700);margin-bottom:3px">Flujo más efectivo</div>
+        <div style="font-size:11px;color:var(--txt4)">WhatsApp → escalación a llamada → handoff ejecutivo: cierra 3x más rápido que WhatsApp directo a ejecutivo.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="ct-icon">🎯</div>Rendimiento por Ejecutivo Comercial</div>
+      <table class="tbl">
+        <thead><tr><th>Ejecutivo</th><th>Handoffs recibidos</th><th>Demos cerradas</th><th>Tasa</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Carlos Mendoza</strong></td><td>14</td><td>9</td><td><span class="badge bg">64%</span></td></tr>
+          <tr><td><strong>Ana Restrepo</strong></td><td>11</td><td>8</td><td><span class="badge bg">73%</span></td></tr>
+          <tr><td><strong>Roberto Vargas</strong></td><td>9</td><td>6</td><td><span class="badge bp">67%</span></td></tr>
+          <tr><td><strong>Miguel Torres</strong></td><td>7</td><td>4</td><td><span class="badge ba">57%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════ PROSPECTING PAGE ════════════════════════════ -->
+<div class="page" id="page-prospecting" style="display:none">
+  <div class="page-header">
+    <div class="ph-tag">🔎 Prospección IA</div>
+    <div class="ph-title">Motor de Búsqueda Automática de Leads</div>
+    <div class="ph-sub">LinkedIn Sales Navigator · Lusha · RUES Colombia · SECOP II · CompraNet México · LinkedIn Jobs</div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-icon">🔍</div><div class="kpi-val">2,847</div><div class="kpi-lbl">Leads Encontrados Hoy</div><div class="kpi-delta up">↑ Todas las fuentes</div></div>
+    <div class="kpi"><div class="kpi-icon">✅</div><div class="kpi-val">1,203</div><div class="kpi-lbl">Enriquecidos con datos</div><div class="kpi-delta up">↑ WhatsApp + correo</div></div>
+    <div class="kpi"><div class="kpi-icon">⭐</div><div class="kpi-val">847</div><div class="kpi-lbl">Calificaron Score &gt;70</div><div class="kpi-delta up">↑ Categoría A activa</div></div>
+    <div class="kpi"><div class="kpi-icon">📤</div><div class="kpi-val">634</div><div class="kpi-lbl">Ya Contactados</div><div class="kpi-delta up">↑ Apertura enviada</div></div>
+  </div>
+
+  <div class="g2" style="margin-bottom:16px">
+    <div class="card">
+      <div class="card-title"><div class="ct-icon">🔎</div>Fuentes de Prospección Activas</div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">🔗 LinkedIn Sales Navigator</span><span class="pbar-val">38% leads · 1,082 hoy</span></div><div class="pbar"><div class="pbar-fill" style="width:38%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">📋 RUES Colombia · Cámara Comercio</span><span class="pbar-val">22% leads · 626 hoy</span></div><div class="pbar"><div class="pbar-fill" style="width:22%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">🏛️ SECOP II · CompraNet · Mercado Público</span><span class="pbar-val">18% leads · 512 hoy</span></div><div class="pbar"><div class="pbar-fill" style="width:18%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">🔬 Lusha · Apollo · ZoomInfo</span><span class="pbar-val">14% leads · 398 hoy</span></div><div class="pbar"><div class="pbar-fill" style="width:14%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">💼 LinkedIn Jobs (Vacantes Tech)</span><span class="pbar-val">8% leads · 229 hoy</span></div><div class="pbar"><div class="pbar-fill" style="width:8%"></div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="ct-icon">⚙️</div>Criterios de Filtro Automático (Atlas)</div>
+      <div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt">Código CIIU: salud, financiero, gobierno, retail, logística</div><span class="comp-status badge bg">Activo</span></div>
+      <div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt">Antigüedad empresa: mínimo 5 años (presupuesto establecido)</div><span class="comp-status badge bg">Activo</span></div>
+      <div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt">Empleados: entre 50 y 5,000 (sweet spot enterprise)</div><span class="comp-status badge bg">Activo</span></div>
+      <div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt">Enriquecimiento: WhatsApp del decisor vía Lusha/Apollo</div><span class="comp-status badge bg">Activo</span></div>
+      <div class="comp-row"><div class="comp-ico">✅</div><div class="comp-txt">Disparadores: VMware vencimiento, licitaciones, vacantes cloud</div><span class="comp-status badge bg">Activo</span></div>
+      <div class="comp-row"><div class="comp-ico">⚠️</div><div class="comp-txt">LinkedIn directo: sujeto a límites de API — 200/día automático</div><span class="comp-status badge ba">Límite diario</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="card-title"><div class="ct-icon">🔥</div>Leads Recién Encontrados — Atlas procesando ahora</div>
+    <table class="tbl">
+      <thead><tr><th>Empresa</th><th>Sector</th><th>Ciudad</th><th>Fuente</th><th>Disparador detectado</th><th>Decisor</th><th>WhatsApp</th><th>Score</th><th>Acción</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hospital Universitario CES</strong></td><td>Salud</td><td>Medellín</td><td><span class="badge bp">SECOP II</span></td><td>Licitación TI ganada $2.3B</td><td>Gerente TI</td><td><span class="badge bg">✓ Obtenido</span></td><td style="font-family:monospace;font-weight:800;color:var(--g-dark)">92</td><td><span class="badge bg">En cola A</span></td></tr>
+        <tr><td><strong>Fiduciaria Bogotá</strong></td><td>Financiero</td><td>Bogotá</td><td><span class="badge bp">LinkedIn</span></td><td>Vacante "AWS Architect"</td><td>CTO confirmado</td><td><span class="badge bg">✓ Obtenido</span></td><td style="font-family:monospace;font-weight:800;color:var(--g-dark)">88</td><td><span class="badge bg">En cola A</span></td></tr>
+        <tr><td><strong>Secretaría TIC Cali</strong></td><td>Gobierno</td><td>Cali</td><td><span class="badge bp">SECOP II</span></td><td>Licitación infraestructura DC</td><td>Secretario TIC</td><td><span class="badge ba">⏳ Buscando</span></td><td style="font-family:monospace;font-weight:800;color:var(--g-dark)">86</td><td><span class="badge ba">Enriqueciendo</span></td></tr>
+        <tr><td><strong>Grupo Nutresa</strong></td><td>Retail / Food</td><td>Medellín</td><td><span class="badge bp">Lusha</span></td><td>VMware contrato vence feb 2026</td><td>VP Tecnología</td><td><span class="badge bg">✓ Obtenido</span></td><td style="font-family:monospace;font-weight:800;color:#D97706">82</td><td><span class="badge bp">En cola B</span></td></tr>
+        <tr><td><strong>Banco W Colombia</strong></td><td>Financiero</td><td>Bogotá</td><td><span class="badge bp">RUES</span></td><td>Apertura 3 nuevas sedes 2025</td><td>Gerente Infra.</td><td><span class="badge ba">⏳ Buscando</span></td><td style="font-family:monospace;font-weight:800;color:#D97706">79</td><td><span class="badge ba">Enriqueciendo</span></td></tr>
+        <tr><td><strong>Almacenes Corona</strong></td><td>Retail</td><td>Bogotá</td><td><span class="badge bp">LinkedIn Jobs</span></td><td>Vacante "Cloud Engineer" activa</td><td>Dir. IT</td><td><span class="badge bg">✓ Obtenido</span></td><td style="font-family:monospace;font-weight:800;color:#D97706">74</td><td><span class="badge bp">En cola B</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="card-title"><div class="ct-icon">📊</div>Tasa de Enriquecimiento por Fuente</div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">Lusha — WhatsApp obtenido</span><span class="pbar-val">84%</span></div><div class="pbar"><div class="pbar-fill green" style="width:84%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">Apollo.io — WhatsApp obtenido</span><span class="pbar-val">71%</span></div><div class="pbar"><div class="pbar-fill green" style="width:71%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">LinkedIn — Perfil + empresa</span><span class="pbar-val">92%</span></div><div class="pbar"><div class="pbar-fill green" style="width:92%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">RUES — NIT + representante legal</span><span class="pbar-val">98%</span></div><div class="pbar"><div class="pbar-fill green" style="width:98%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">SECOP II — Licitación + monto</span><span class="pbar-val">100%</span></div><div class="pbar"><div class="pbar-fill green" style="width:100%"></div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="ct-icon">🌐</div>Escalación WhatsApp → Llamada</div>
+      <div style="padding:12px;background:var(--p10);border-radius:var(--rad);border:1px solid var(--p75);margin-bottom:12px">
+        <div style="font-size:12px;font-weight:700;color:var(--txt1);margin-bottom:6px">¿Cuándo escala WhatsApp a llamada?</div>
+        <div style="font-size:12px;color:var(--txt4);line-height:1.6">Si en WhatsApp el prospecto responde pero no agenda demo después de 3 intercambios, Nicolás puede escalar: <em>"¿Prefiere que le llame directamente para explicarle en 5 minutos? Es más rápido que por aquí."</em></div>
+      </div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">WhatsApp solo → Demo</span><span class="pbar-val">22%</span></div><div class="pbar"><div class="pbar-fill" style="width:22%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">WhatsApp → Llamada → Demo</span><span class="pbar-val">41%</span></div><div class="pbar"><div class="pbar-fill green" style="width:41%"></div></div></div>
+      <div class="pbar-wrap"><div class="pbar-header"><span class="pbar-label">WhatsApp → Ejecutivo → Demo</span><span class="pbar-val">68%</span></div><div class="pbar"><div class="pbar-fill green" style="width:68%"></div></div></div>
+      <div style="margin-top:10px;padding:8px 12px;background:var(--g-bg);border-radius:var(--rad);border:1px solid var(--g-border)">
+        <div style="font-size:11px;font-weight:700;color:var(--g-dark)">✓ Mejor conversión: WhatsApp → Ejecutivo directo cuando el score es &gt;85</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
